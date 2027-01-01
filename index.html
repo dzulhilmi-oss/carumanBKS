@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Caruman Elaun Keraian Pegawai Farmasi - BKS HPUSM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =========================================
+       TEMA HYBRID: SCI-FI CYBER + DARK FUTURISTIC
+       (V35.0 MASTER + GITHUB READY)
+       ========================================= */
+    :root {
+      --bg-dark: #050810; 
+      --panel-dark: #0f1626; 
+      
+      --neon-cyan: #00f2fe; 
+      --neon-cyan-dim: rgba(0, 242, 254, 0.25);
+      
+      --neon-green: #10b981; 
+      --neon-green-dim: rgba(16, 185, 129, 0.25);
+      
+      --neon-red: #ff003c; 
+      --neon-red-dim: rgba(255, 0, 60, 0.25);
+
+      --neon-yellow: #facc15;
+      
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+    }
+    
+    body { 
+      font-family: 'Space Grotesk', sans-serif; 
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(var(--neon-cyan-dim) 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+      min-height: 100vh; 
+      padding: 30px 15px; 
+      color: var(--text-main);
+      position: relative;
+    }
+    
+    body::after {
+      content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+      background-size: 100% 4px; pointer-events: none; z-index: 9999; opacity: 0.3;
+    }
+
+    h1, h2, h3, h4, h5, .orbitron, .amount-badge {
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cyber-card { 
+      background: var(--panel-dark); 
+      border: 1px solid var(--neon-cyan-dim); 
+      box-shadow: 0 0 25px var(--neon-cyan-dim), inset 0 0 15px rgba(0,242,254,0.05); 
+      max-width: 980px; 
+      margin: 0 auto; 
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+      backdrop-filter: blur(5px);
+    }
+    
+    .cyber-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    .top-user-bar { 
+      background: rgba(0, 0, 0, 0.6); 
+      padding: 12px 25px; 
+      border-bottom: 1px solid var(--neon-cyan-dim); 
+      font-size: 0.85rem; 
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-cyan); 
+      display: none; 
+      letter-spacing: 2px;
+    }
+    
+    .header { padding: 30px; text-align: center; border-bottom: 1px solid var(--neon-cyan-dim); }
+    
+    .logo-wrapper { 
+      background: rgba(255,255,255,0.95); 
+      padding: 12px 25px; 
+      clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+      display: inline-flex; gap: 20px; align-items: center; 
+      box-shadow: 0 0 15px rgba(255,255,255,0.2); 
+    }
+    .logo-img { height: 55px; }
+    .logo-bks { height: 75px; }
+    
+    .glitch-text { color: var(--neon-cyan); position: relative; text-shadow: 0 0 10px var(--neon-cyan); }
+    .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--panel-dark); }
+    .glitch-text::before { left: 2px; text-shadow: -2px 0 var(--neon-red); clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
+    .glitch-text::after { left: -2px; text-shadow: -2px 0 var(--neon-green); clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse; }
+    
+    @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 81px, 0); } 20% { clip: rect(62px, 9999px, 14px, 0); } 40% { clip: rect(29px, 9999px, 56px, 0); } 60% { clip: rect(87px, 9999px, 21px, 0); } 80% { clip: rect(54px, 9999px, 92px, 0); } 100% { clip: rect(22px, 9999px, 49px, 0); } }
+    @keyframes glitch-anim-2 { 0% { clip: rect(65px, 9999px, 100px, 0); } 20% { clip: rect(15px, 9999px, 89px, 0); } 40% { clip: rect(83px, 9999px, 32px, 0); } 60% { clip: rect(42px, 9999px, 78px, 0); } 80% { clip: rect(98px, 9999px, 25px, 0); } 100% { clip: rect(31px, 9999px, 66px, 0); } }
+    
+    .blink-warning { animation: blinkRedYellow 1s infinite alternate; font-weight: 700; letter-spacing: 1px; }
+    @keyframes blinkRedYellow { 0% { color: #facc15; text-shadow: 0 0 5px rgba(250,204,21,0.5); } 100% { color: #ef4444; text-shadow: 0 0 8px rgba(239,68,68,0.8); } }
+
+    .blink-pay { animation: blinkPay 1s infinite alternate; box-shadow: 0 0 20px var(--neon-green) !important; }
+    @keyframes blinkPay { 0% { background-color: rgba(16, 185, 129, 0.2); border-color: var(--neon-green); color: var(--neon-green); text-shadow: none; } 100% { background-color: var(--neon-green); border-color: var(--neon-green); color: #000; text-shadow: 0 0 5px rgba(255,255,255,0.8); } }
+
+    .section-title { font-size: 1.1rem; color: var(--neon-cyan); margin-bottom: 25px; border-left: 4px solid var(--neon-cyan); padding-left: 15px; letter-spacing: 2px; text-shadow: 0 0 10px var(--neon-cyan-dim); }
+    
+    .btn-cyber { background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 12px 24px; text-transform: uppercase; letter-spacing: 2px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); transition: all 0.3s ease; box-shadow: 0 0 10px var(--neon-cyan-dim); }
+    .btn-cyber:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan); transform: translateY(-2px); }
+    
+    .btn-cyber-success { background: transparent; color: var(--neon-green); border: 1px solid var(--neon-green); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 18px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px var(--neon-green-dim); }
+    .btn-cyber-success:hover { background: var(--neon-green); box-shadow: 0 0 25px var(--neon-green); color:#000; }
+
+    .btn-cyber-danger { background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 18px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px var(--neon-red-dim); }
+    .btn-cyber-danger:hover { background: var(--neon-red); color: #fff; box-shadow: 0 0 25px var(--neon-red); }
+
+    .btn-cyber-warning { background: transparent; color: var(--neon-yellow); border: 1px solid var(--neon-yellow); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 18px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px rgba(250,204,21,0.25); }
+    .btn-cyber-warning:hover, .btn-cyber-warning.active-tab { background: var(--neon-yellow); color: #000; box-shadow: 0 0 25px var(--neon-yellow); }
+
+    .cyber-input { background: rgba(15, 23, 42, 0.8) !important; border: 1px solid var(--neon-cyan-dim) !important; border-radius: 0 !important; color: #ffffff !important; padding: 11px !important; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: all 0.3s; text-transform: uppercase; font-weight: 500; color-scheme: dark; }
+    .cyber-input:focus { border-color: var(--neon-cyan) !important; background: rgba(0, 242, 254, 0.1) !important; box-shadow: 0 0 15px var(--neon-cyan-dim) !important; }
+    .cyber-input::placeholder { color: rgba(255, 255, 255, 0.5) !important; }
+    select.cyber-input option { background: var(--panel-dark); color: #ffffff; text-transform: uppercase; }
+    
+    .profile-avatar { width: 120px; height: 120px; object-fit: cover; border: 2px solid var(--neon-cyan); border-radius: 16px; box-shadow: 0 0 25px var(--neon-cyan-dim); margin: 0 auto 15px; display: block; }
+    
+    .grade-history-box {
+      background: rgba(0, 242, 254, 0.05);
+      border: 1px dashed var(--neon-cyan-dim);
+      padding: 15px;
+      margin-top: 12px;
+    }
+
+    .radar-alert { padding: 25px; display: flex; align-items: center; gap: 20px; background: rgba(0, 0, 0, 0.6); border: 1px solid; clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); position: relative; overflow: hidden; }
+    .radar-danger { border-color: var(--neon-red); box-shadow: 0 0 20px var(--neon-red-dim); }
+    .radar-success { border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green-dim); }
+    
+    .radar-scanner { width: 55px; height: 55px; border-radius: 50%; border: 2px solid; position: relative; display: flex; justify-content: center; align-items: center; }
+    .radar-danger .radar-scanner { border-color: var(--neon-red); box-shadow: 0 0 15px var(--neon-red-dim); }
+    .radar-success .radar-scanner { border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green-dim); }
+    .radar-scanner::after { content: ''; position: absolute; top: 50%; left: 50%; width: 50%; height: 2px; transform-origin: 0% 50%; animation: scan 2s linear infinite; }
+    .radar-danger .radar-scanner::after { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+    .radar-success .radar-scanner::after { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+    
+    .alert-avatar { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; border: 2px solid; }
+    .radar-danger .alert-avatar { border-color: var(--neon-red); box-shadow: 0 0 15px var(--neon-red-dim); }
+    .radar-success .alert-avatar { border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green-dim); }
+
+    @keyframes scan { 100% { transform: rotate(360deg); } }
+    
+    .amount-badge { font-size: 2.2rem; font-weight: 700; line-height: 1; letter-spacing: 2px; }
+    .radar-danger .amount-badge { color: var(--neon-red); text-shadow: 0 0 15px var(--neon-red); }
+    .radar-success .amount-badge { color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); }
+
+    .breakdown-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: rgba(255, 0, 60, 0.08);
+      border-left: 3px solid var(--neon-red);
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .summary-stat-card {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--neon-yellow);
+      padding: 16px;
+      text-align: center;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    
+    .table-container { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--neon-cyan-dim); clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); max-height: 550px; overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .table-container::-webkit-scrollbar { width: 8px; height: 8px; }
+    .table-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+    .table-container::-webkit-scrollbar-thumb { background: var(--neon-cyan-dim); border-radius: 10px; }
+    .table-container::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+    .table-cyber { color: var(--text-main); width: 100%; margin: 0; min-width: 600px; } 
+    .table-cyber thead th { background: rgba(0, 20, 40, 0.9) !important; border-bottom: 2px solid var(--neon-cyan); color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.82rem; letter-spacing: 1px; padding: 16px 18px; position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); }
+    .table-cyber tbody td { padding: 16px 18px; vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.06); background: transparent; color: #ffffff; }
+    .table-cyber tbody tr:hover td { background: rgba(0, 242, 254, 0.08); }
+    
+    .status-badge { font-size: 0.75rem; padding: 6px 14px; font-family: 'Orbitron', sans-serif; text-transform: uppercase; font-weight: bold; border: 1px solid; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+    .status-pending { background: rgba(255, 170, 0, 0.15); color: #ffaa00; border-color: #ffaa00; box-shadow: 0 0 10px rgba(255,170,0,0.5); }
+    .status-approved { background: rgba(16, 185, 129, 0.15); color: var(--neon-green); border-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green-dim); }
+    .status-rejected { background: rgba(255, 0, 60, 0.15); color: var(--neon-red); border-color: var(--neon-red); box-shadow: 0 0 10px var(--neon-red-dim); }
+    
+    .resit-btn { font-size: 0.8rem; padding: 8px 14px; font-family: 'Orbitron', sans-serif; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); text-decoration: none; display: inline-block; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); transition: 0.2s; background: rgba(0,0,0,0.4); font-weight: bold; }
+    .resit-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 15px var(--neon-cyan); }
+    
+    .modal-content { background: var(--bg-dark); border: 2px solid var(--neon-cyan); box-shadow: 0 0 40px var(--neon-cyan-dim); border-radius: 0; clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px); color: var(--text-main); }
+    .modal-header { border-bottom: 1px solid var(--neon-cyan-dim); }
+    .btn-close { filter: invert(1) sepia(1) saturate(5) hue-rotate(175deg); }
+
+    label.orbitron { color: var(--neon-cyan) !important; font-size: 0.82rem; }
+
+    .versi-badge-footer {
+      text-align: center;
+      padding: 12px 15px 18px 15px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(0, 242, 254, 0.12);
+    }
+    .versi-pill {
+      display: inline-block;
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid var(--neon-cyan-dim);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.8px;
+    }
+
+    .dashboard-panel, #profilArea, #adminArea { display: none; }
+    .animate-glitch-in { animation: glitch-in 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+    @keyframes glitch-in { 0% { opacity: 0; transform: scale3d(1.05, 1.05, 1.05); } 100% { opacity: 1; transform: scale3d(1, 1, 1); } }
+
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .cyber-card { padding-bottom: 10px; clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px)); }
+      .header { padding: 20px 10px; }
+      .logo-wrapper { padding: 10px; gap: 10px; }
+      .logo-img { height: 40px; }
+      .logo-bks { height: 50px; }
+      h1.glitch-text { font-size: 1.3rem; }
+      .top-user-bar { flex-direction: column; text-align: center; gap: 5px; padding: 10px; font-size: 0.75rem; }
+      .radar-alert { flex-direction: column; text-align: center; padding: 20px 15px; }
+      .alert-avatar { margin: 0 auto; }
+      .amount-badge { font-size: 1.8rem; }
+      .btn-cyber { padding: 10px 15px; font-size: 0.8rem; }
+      .d-flex.flex-wrap.justify-content-between.align-items-center.mb-4.mt-5.gap-3 { flex-direction: column; justify-content: center !important; text-align: center; }
+      .d-flex.gap-2 { flex-wrap: wrap; justify-content: center; }
+      .d-flex.gap-3.mt-5 { flex-direction: column; gap: 15px !important; }
+      .btn-cyber-danger.flex-grow-1, .btn-cyber.flex-grow-2 { width: 100%; }
+      .modal-content { clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cyber-card animate-glitch-in" id="mainWrapper">
+  
+  <div id="globalUserBar" class="top-user-bar justify-content-between align-items-center">
+    <div>SYS_STATUS: ONLINE // ENCRYPTED_LINK_ACTIVE</div>
+    <div id="userBarName" class="text-white"></div>
+  </div>
+
+  <div id="mainHeader" class="header">
+    <div class="logo-wrapper">
+      <img src="https://i.postimg.cc/NMvL3fYM/USM-APEX-Ver-R-a60e5bef.webp" class="logo-img">
+      <img src="https://i.postimg.cc/sDpybydB/1111.png" class="logo-bks">
+    </div>
+    <h1 class="h3 mt-4 mb-1 orbitron glitch-text fw-bold" data-text="SEMAKAN CARUMAN KERAIAN">SEMAKAN CARUMAN KERAIAN</h1>
+    <div class="orbitron" style="font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 2px;">JABATAN FARMASI // HOSPITAL PAKAR USM</div>
+  </div>
+
+  <div class="p-4 p-md-5">
+    
+    <!-- INTERFACE 1: ACCESS TERMINAL -->
+    <div id="loginArea">
+      <div class="mx-auto text-center" style="max-width: 420px; padding: 20px 0;">
+        <div class="section-title text-center border-0 ps-0 mb-4">ACCESS TERMINAL</div>
+        <div class="mb-4">
+          <input type="text" id="loginNoStaf" class="form-control cyber-input text-center fs-4 orbitron fw-bold" placeholder="USER_ID" onkeypress="if(event.key==='Enter') semakProfil()">
+        </div>
+        <button class="btn-cyber w-100 fs-6" onclick="semakProfil()">INITIALIZE</button>
+        <div id="loaderLogin" class="text-center mt-4 spinner-border spinner-border-sm d-none" style="color: var(--neon-cyan);"></div>
+        
+        <div class="mt-5 pt-3">
+          <button class="btn btn-link text-muted text-decoration-none orbitron" style="font-size: 0.7rem; letter-spacing: 1px; opacity: 0.6;" onclick="bukaAdminPanel()">[ ADMIN_CORE_NODE ]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERFACE 2: USER PROFILE (DENGAN AUTO-KIRA 4-4-3 & EDITABLE) -->
+    <div id="profilArea">
+      <div class="mx-auto" style="max-width: 600px;">
+        <div class="p-3 p-md-4 panel-dark">
+          <div class="section-title text-center border-0 ps-0 mb-4 fs-5">USER_PROFILE</div>
+          
+          <img id="paparGambar" src="" class="profile-avatar" alt="User Image">
+          
+          <div class="text-center mb-4 orbitron">
+            <h4 class="mb-2 fw-bold" id="paparNama" style="color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan-dim);">-</h4>
+            <p class="text-white" id="paparNoStafId" style="letter-spacing: 1px;"></p>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <label class="orbitron fw-bold mb-1">USER_EMAIL</label>
+              <input type="email" id="autoEmail" class="form-control cyber-input" readonly>
+            </div>
+            <div class="col-12">
+              <label class="orbitron fw-bold mb-1">JAWATAN</label>
+              <input type="text" id="paparDataF" class="form-control cyber-input" readonly>
+            </div>
+            <div class="col-12">
+              <label class="orbitron fw-bold mb-1">JABATAN</label>
+              <input type="text" id="paparDataG" class="form-control cyber-input" readonly>
+            </div>
+            <div class="col-12">
+              <label class="orbitron fw-bold mb-1">KAMPUS</label>
+              <input type="text" id="paparDataH" class="form-control cyber-input" readonly>
+            </div>
+          </div>
+
+          <!-- BAHAGIAN GRED & TARIKH KENAIKAN 4-4-3 -->
+          <div class="mb-4">
+            <label class="orbitron fw-bold mb-1">USER_RANK_GRADE / USER_PAY_GRADE</label>
+            <div class="orbitron blink-warning mb-2" style="font-size: 0.72rem;">* PLEASE SELF-UPDATE YOUR PAY GRADE & PROMOTION DATES IF INCORRECT.</div>
+            
+            <select id="paparGred" class="form-select cyber-input orbitron fw-bold mb-2" style="font-size:0.9rem;" onchange="onTukarGredSemasa()">
+              <option value="0">UF9 (RM 0.00)</option>
+              <option value="8">UF10 (RM 8.00)</option>
+              <option value="11">UF12 (RM 11.00)</option>
+              <option value="12">UF13 (RM 12.00)</option>
+              <option value="16">UF14 (RM 16.00)</option>
+            </select>
+
+            <div id="kotakTarikhGred" class="grade-history-box">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <span class="orbitron fw-bold" style="font-size:0.75rem; color:var(--neon-yellow);">REKOD BULAN KENAIKAN GRED (4-4-3 TAHUN)</span>
+                <button type="button" class="btn btn-sm btn-outline-warning orbitron fw-bold" style="font-size:0.68rem;" onclick="autoJanaTarikh443()">⚡ AUTO-JANA 4-4-3</button>
+              </div>
+              <div class="small mb-3" style="color:var(--text-muted); font-size:0.78rem;">
+                Isi bulan/tahun bagi <b>gred semasa</b> anda, klik <b>AUTO-JANA 4-4-3</b> (auto kira ke depan & <i>backdate</i>). Jika kenaikan lewat/<i>pending</i>, sila edit terus bulan di bawah.
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF10 (RM 8)</label>
+                  <input type="month" id="tarikhUF10" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                </div>
+                <div class="col-6">
+                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF12 (RM 11) [+4 THN]</label>
+                  <input type="month" id="tarikhUF12" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                </div>
+                <div class="col-6">
+                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF13 (RM 12) [+4 THN]</label>
+                  <input type="month" id="tarikhUF13" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                </div>
+                <div class="col-6">
+                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF14 (RM 16) [+3 THN]</label>
+                  <input type="month" id="tarikhUF14" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-cyber w-100 mt-3 fw-bold" onclick="simpanGredBaru()" type="button" id="btnUpdateGred" style="font-size:0.85rem;">SAHKAN & SIMPAN GRED (OVERRIDE_DATA)</button>
+            <div class="small orbitron mt-2 d-none text-center fw-bold" style="color: var(--neon-green);" id="notiGred">DATABASE_OVERWRITE_SUCCESS.</div>
+          </div>
+
+          <div class="d-flex gap-3 mt-4">
+            <button class="btn-cyber-danger flex-grow-1 text-nowrap" onclick="kembaliKeLogin()">[ BACK ]</button>
+            <button class="btn-cyber flex-grow-2 w-100 fw-bold" onclick="masukDashboard()">PROCEED</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERFACE 3: DATABASE TRANSACTION LOG -->
+    <div id="dashboardPanel" class="dashboard-panel">
+      <div id="alertTunggakanBox" class="radar-alert d-none animate-glitch-in" role="alert"></div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 mt-5 gap-3">
+        <div class="section-title mb-0 fs-5">DATABASE_TRANSACTION_LOG</div>
+        <div class="d-flex gap-2">
+          <button class="btn-cyber-danger btn-sm px-3" onclick="kembaliKeProfil()" style="font-size: 0.8rem;">[ BACK ]</button>
+          <button class="btn-cyber btn-sm px-3" onclick="segarkanData()" id="btnRefresh" style="font-size: 0.8rem;">[ Refresh_Data ]</button>
+          <button class="btn-cyber-success btn-sm px-4 fw-bold blink-pay" data-bs-toggle="modal" data-bs-target="#modalBayaran" style="font-size: 0.8rem;">+ PAY_NOW</button>
+        </div>
+      </div>
+      
+      <div id="displayArea" class="mb-4"></div>
+      
+      <div class="text-center mt-5 pt-4" style="border-top:1px solid var(--neon-cyan-dim);">
+        <button class="btn-cyber-danger px-5 py-3 fw-bold" onclick="logKeluar()">TERMINATE_ACCESS</button>
+      </div>
+    </div>
+
+    <!-- INTERFACE 4: ADMIN CORE NODE (2 TAB: PENDING & ARREARS REMINDER) -->
+    <div id="adminArea">
+      <div class="mx-auto" style="max-width: 920px;">
+        <div class="section-title text-center border-0 ps-0 mb-4 fs-4" style="color: var(--neon-yellow); text-shadow: 0 0 15px var(--neon-yellow);">ADMIN_CORE_NODE</div>
+        
+        <div id="adminLogin" class="text-center mx-auto" style="max-width: 400px;">
+          <input type="password" id="adminPin" class="form-control cyber-input text-center fs-4 orbitron fw-bold mb-3" placeholder="ENTER_SYS_PIN" onkeypress="if(event.key==='Enter') verifyAdmin()">
+          <button class="btn-cyber-warning w-100" onclick="verifyAdmin()">AUTHORIZE_LINK</button>
+          <button class="btn btn-link text-muted mt-3" onclick="kembaliKeLogin()">[ BACK ]</button>
+          <div id="loaderAdmin" class="mt-3 spinner-border text-warning d-none"></div>
+        </div>
+
+        <div id="adminDashboard" class="d-none animate-glitch-in">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div class="d-flex flex-wrap gap-2">
+              <button id="tabBtnPending" class="btn-cyber-warning btn-sm active-tab" onclick="tukarTabAdmin('pending')">1. PENDING_VERIFICATION</button>
+              <button id="tabBtnArrears" class="btn-cyber-warning btn-sm" onclick="tukarTabAdmin('arrears')">2. ARREARS_SUMMARY & REMINDER</button>
+            </div>
+            <button class="btn-cyber-danger btn-sm" onclick="logKeluarAdmin()">CLOSE_NODE</button>
+          </div>
+
+          <!-- TAB 1: PENDING APPROVAL -->
+          <div id="adminTabPending">
+            <div id="adminTableArea"></div>
+          </div>
+
+          <!-- TAB 2: ARREARS SUMMARY & REMINDER -->
+          <div id="adminTabArrears" class="d-none">
+            <div id="loaderArrears" class="text-center py-4 d-none">
+              <div class="spinner-border text-warning"></div>
+              <div class="orbitron small mt-2 text-warning">SCANNING ALL STAFF ARREARS...</div>
+            </div>
+
+            <div id="arrearsSummaryContent" class="d-none">
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <div class="summary-stat-card">
+                    <div class="orbitron small text-warning">STAF BERTUNGGAKAN</div>
+                    <div class="orbitron fs-2 fw-bold text-white mt-1" id="statJumlahStaf">0</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="summary-stat-card">
+                    <div class="orbitron small text-warning">JUMLAH TUNGGAKAN KESELURUHAN</div>
+                    <div class="orbitron fs-2 fw-bold" style="color:var(--neon-red);" id="statJumlahRM">RM 0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" id="chkSelectAllArrears" class="form-check-input" style="cursor:pointer;" onchange="toggleSemuaArrears(this)">
+                  <label for="chkSelectAllArrears" class="orbitron small text-white mb-0" style="cursor:pointer;">PILIH SEMUA (<span id="bilDipilih">0</span> DIPILIH)</label>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn-cyber btn-sm" style="font-size:0.75rem;" onclick="muatArrearsSummary()">[ REFRESH ]</button>
+                  <button class="btn-cyber-success btn-sm" style="font-size:0.75rem;" id="btnHantarReminder" onclick="hantarReminderTerpilih()">✉ SEND REMINDER TO SELECTED</button>
+                </div>
+              </div>
+
+              <div id="arrearsTableArea"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LENCANA VERSI SISTEM -->
+  <div class="versi-badge-footer">
+    <span class="versi-pill versi-sistem-badge">🔄 Menyemak versi...</span>
+  </div>
+</div>
+
+<!-- MODAL: SETTLEMENT_CONFIRMATION_NODE -->
+<div class="modal fade" id="modalBayaran" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 px-4 pt-4">
+        <h5 class="modal-title orbitron fw-bold" style="color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan);">DATA_UPLINK: SETTLEMENT_CONFIRMATION_NODE</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 p-md-5">
+        <form id="paymentForm" onsubmit="handleFormPenyerahan(event)">
+          <input type="hidden" id="hiddenNama" name="namaUser">
+          <input type="hidden" id="hiddenNoStaf" name="noStafUser">
+          <input type="hidden" id="hiddenEmailModal" name="emailUser">
+          
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">START (MONTH)</label>
+              <select name="bulanMula" class="form-select cyber-input fw-bold" required>
+                <option value="Januari">JANUARY</option><option value="Februari">FEBRUARY</option><option value="Mac">MARCH</option>
+                <option value="April">APRIL</option><option value="Mei">MAY</option><option value="Jun">JUNE</option>
+                <option value="Julai">JULY</option><option value="Ogos">AUGUST</option><option value="September">SEPTEMBER</option>
+                <option value="Oktober">OCTOBER</option><option value="November">NOVEMBER</option><option value="Disember">DECEMBER</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">START (YEAR)</label>
+              <select id="tahunMulaSelect" name="tahunMula" class="form-select cyber-input fw-bold" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">END (MONTH)</label>
+              <select name="bulanTamat" class="form-select cyber-input fw-bold" required>
+                <option value="Januari">JANUARY</option><option value="Februari">FEBRUARY</option><option value="Mac">MARCH</option>
+                <option value="April">APRIL</option><option value="Mei">MAY</option><option value="Jun">JUNE</option>
+                <option value="Julai">JULY</option><option value="Ogos">AUGUST</option><option value="September">SEPTEMBER</option>
+                <option value="Oktober">OCTOBER</option><option value="November">NOVEMBER</option><option value="Disember">DECEMBER</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">END (YEAR)</label>
+              <select id="tahunTamatSelect" name="tahunTamat" class="form-select cyber-input fw-bold" required></select>
+            </div>
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">AMOUNT (RM)</label>
+              <input type="number" name="jumlahBayan" step="0.01" class="form-control cyber-input orbitron fs-5 fw-bold" placeholder="0.00" required>
+            </div>
+            <div class="col-md-6">
+              <label class="orbitron fw-bold mb-2">RECEIPT_DATE</label>
+              <input type="date" name="tarikhTransaksi" class="form-control cyber-input orbitron fw-bold" required>
+            </div>
+            <div class="col-12">
+              <label class="orbitron fw-bold mb-2">RECEIPT_FILE (IMG/PDF)</label>
+              <input type="file" name="resitFile" class="form-control cyber-input fw-bold" accept="image/*,application/pdf" required>
+            </div>
+          </div>
+          
+          <div class="mt-5 text-end gap-3 d-flex justify-content-end flex-wrap">
+            <button type="button" class="btn-cyber-danger px-4 py-3 fw-bold text-nowrap" data-bs-dismiss="modal">[ BACK ]</button>
+            <button type="submit" id="btnHantarBayar" class="btn-cyber px-5 py-3 fw-bold flex-grow-1">
+              <span id="loaderSubmit" class="spinner-border spinner-border-sm me-2 d-none"></span>RUN_SETTLEMENT
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =====================================
+  // JAMBATAN API GITHUB -> GOOGLE APPS SCRIPT
+  // =====================================
+  // GANTIKAN DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT BKS ANDA
+  var GAS_API_URL = "https://script.google.com/macros/s/AKfycbyLvHbOIgEJwK_NeavqYWvkoRApmRSxejgpfFCelaDTmyv_QOsCuL-5_RwSvd4qosHI3g/exec";
+  var VERSI_UI_GITHUB = ""; // Pilihan: cth "GH-1"
+
+  if (typeof google === 'undefined' || !google.script || !google.script.run) {
+    (function() {
+      function createRunner(successFn, failureFn) {
+        return new Proxy({}, {
+          get: function(_, prop) {
+            if (prop === 'withSuccessHandler') {
+              return function(fn) { return createRunner(fn, failureFn); };
+            }
+            if (prop === 'withFailureHandler') {
+              return function(fn) { return createRunner(successFn, fn); };
+            }
+            return function() {
+              var args = Array.prototype.slice.call(arguments);
+              fetch(GAS_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ fn: prop, args: args })
+              })
+              .then(function(r) { return r.text(); })
+              .then(function(txt) {
+                var json;
+                try { json = JSON.parse(txt); }
+                catch (e) { throw new Error("Akses API disekat. Semak 'Who has access: Anyone' pada Google Apps Script."); }
+                if (json.ok) {
+                  if (typeof successFn === 'function') successFn(json.data);
+                } else {
+                  throw new Error(json.error || "Ralat pelayan.");
+                }
+              })
+              .catch(function(err) {
+                if (typeof failureFn === 'function') failureFn(err);
+                else alert("[ API_ERROR ] " + err.message);
+              });
+            };
+          }
+        });
+      }
+      window.google = window.google || {};
+      window.google.script = {
+        get run() { return createRunner(null, null); }
+      };
+    })();
+  }
+
+  var stafSemasa = ""; 
+  var namaPegawaiSemasa = "";
+  var userGambarSemasa = "";
+  var currentPin = "";
+  var senaraiArrearsGlobal = [];
+
+  window.addEventListener('load', function() {
+    var tm = document.getElementById('tahunMulaSelect');
+    var tt = document.getElementById('tahunTamatSelect');
+    for (var y = 2023; y <= 2080; y++) {
+      var o1 = document.createElement('option'); o1.value = y; o1.text = y; tm.add(o1);
+      var o2 = document.createElement('option'); o2.value = y; o2.text = y; tt.add(o2);
+    }
+
+    // Muat Versi Sistem
+    google.script.run.withSuccessHandler(function(info) {
+      if (!info) return;
+      var tagUI = VERSI_UI_GITHUB ? (" • " + VERSI_UI_GITHUB) : "";
+      var teks = "⚙️ " + (info.versi || "-") + tagUI + " • Kemas kini: " + (info.tarikh || "-");
+      document.querySelectorAll('.versi-sistem-badge').forEach(function(el) { el.innerText = teks; });
+    }).dapatkanVersiSistem();
+
+    // Tracker Dashboard (Dikekalkan 100%)
+    const NAMA_APPS_INI = "Sistem Caruman Elaun Keraian Pegawai Farmasi - BKS HPUSM";
+    google.script.run.rekodDanPingDashboard(NAMA_APPS_INI, true);
+    setInterval(function() {
+      google.script.run.rekodDanPingDashboard(NAMA_APPS_INI, false);
+    }, 60000);
+  });
+
+  function triggerPageAnimation(id) {
+    var el = document.getElementById(id);
+    el.classList.remove('animate-glitch-in');
+    void el.offsetWidth; 
+    el.classList.add('animate-glitch-in');
+  }
+
+  function kembaliKeLogin() {
+    document.getElementById('mainHeader').style.display = 'block';
+    document.getElementById('globalUserBar').style.display = 'none';
+    document.getElementById('profilArea').style.display = 'none';
+    document.getElementById('adminArea').style.display = 'none';
+    document.getElementById('loginArea').style.display = 'block';
+    triggerPageAnimation('loginArea');
+  }
+
+  function kembaliKeProfil() {
+    document.getElementById('mainHeader').style.display = 'block';
+    document.getElementById('dashboardPanel').style.display = 'none';
+    document.getElementById('profilArea').style.display = 'block';
+    triggerPageAnimation('profilArea');
+  }
+
+  function logKeluar() {
+    stafSemasa = ""; namaPegawaiSemasa = ""; userGambarSemasa = "";
+    document.getElementById('loginNoStaf').value = "";
+    document.getElementById('mainHeader').style.display = 'block';
+    document.getElementById('globalUserBar').style.display = 'none';
+    document.getElementById('dashboardPanel').style.display = 'none';
+    document.getElementById('profilArea').style.display = 'none';
+    document.getElementById('adminArea').style.display = 'none';
+    document.getElementById('loginArea').style.display = 'block';
+    triggerPageAnimation('loginArea');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ======================================
+  // LOGIK AUTO-JANA TARIKH 4-4-3 (FORWARD & BACKDATE)
+  // ======================================
+  function tambahTahunYM(ymStr, tahunDelta) {
+    if (!ymStr || ymStr.indexOf('-') === -1) return "";
+    var p = ymStr.split('-');
+    var y = parseInt(p[0], 10) + tahunDelta;
+    var m = p[1];
+    return y + "-" + m;
+  }
+
+  function onTukarGredSemasa() {
+    var val = document.getElementById('paparGred').value;
+    document.getElementById('kotakTarikhGred').style.display = (val === "0") ? "none" : "block";
+  }
+
+  function autoJanaTarikh443() {
+    var gredSemasa = document.getElementById('paparGred').value;
+    var u10 = document.getElementById('tarikhUF10').value;
+    var u12 = document.getElementById('tarikhUF12').value;
+    var u13 = document.getElementById('tarikhUF13').value;
+    var u14 = document.getElementById('tarikhUF14').value;
+
+    // Utamakan tarikh gred semasa yang diisi sebagai rujukan (anchor)
+    var baseUF10 = "";
+    if (gredSemasa === "16" && u14) baseUF10 = tambahTahunYM(u14, -11);
+    else if (gredSemasa === "12" && u13) baseUF10 = tambahTahunYM(u13, -8);
+    else if (gredSemasa === "11" && u12) baseUF10 = tambahTahunYM(u12, -4);
+    else if (gredSemasa === "8" && u10) baseUF10 = u10;
+    else if (u10) baseUF10 = u10;
+    else if (u12) baseUF10 = tambahTahunYM(u12, -4);
+    else if (u13) baseUF10 = tambahTahunYM(u13, -8);
+    else if (u14) baseUF10 = tambahTahunYM(u14, -11);
+
+    if (!baseUF10) {
+      alert("[ SYS_INFO ] Sila isi sekurang-kurangnya SATU bulan/tahun kenaikan gred terlebih dahulu (cth: tarikh gred semasa anda), kemudian klik AUTO-JANA 4-4-3.");
+      return;
+    }
+
+    document.getElementById('tarikhUF10').value = baseUF10;
+    document.getElementById('tarikhUF12').value = tambahTahunYM(baseUF10, 4);
+    document.getElementById('tarikhUF13').value = tambahTahunYM(baseUF10, 8);
+    document.getElementById('tarikhUF14').value = tambahTahunYM(baseUF10, 11);
+  }
+
+  function semakProfil() {
+    var no = document.getElementById('loginNoStaf').value;
+    if(!no) { alert("[ SYS_ERROR ] Sila masukkan USER_ID!"); return; }
+    
+    document.getElementById('loaderLogin').classList.remove('d-none');
+    google.script.run.withSuccessHandler(function(res) {
+      document.getElementById('loaderLogin').classList.add('d-none');
+      if(res.status === "OK") {
+        stafSemasa = res.noStafTepat || no;
+        namaPegawaiSemasa = res.nama;
+        userGambarSemasa = res.gambar;
+        
+        document.getElementById('userBarName').innerText = "ACTIVE_ID: " + stafSemasa + " // " + namaPegawaiSemasa;
+        document.getElementById('globalUserBar').style.display = 'flex';
+        
+        document.getElementById('loginArea').style.display = 'none';
+        document.getElementById('profilArea').style.display = 'block';
+        triggerPageAnimation('profilArea');
+        
+        document.getElementById('paparNama').innerText = res.nama;
+        document.getElementById('paparNoStafId').innerText = "ACTIVE_ID: " + stafSemasa;
+        document.getElementById('paparGambar').src = res.gambar;
+        document.getElementById('autoEmail').value = res.emel;
+        
+        document.getElementById('paparDataF').value = res.dataF;
+        document.getElementById('paparDataG').value = res.dataG;
+        document.getElementById('paparDataH').value = res.dataH;
+        
+        document.getElementById('hiddenNama').value = res.nama;
+        document.getElementById('hiddenNoStaf').value = stafSemasa;
+        document.getElementById('hiddenEmailModal').value = res.emel;
+        
+        if (res.gred !== undefined) { document.getElementById('paparGred').value = res.gred; }
+        document.getElementById('tarikhUF10').value = res.tarikhUF10 || "";
+        document.getElementById('tarikhUF12').value = res.tarikhUF12 || "";
+        document.getElementById('tarikhUF13').value = res.tarikhUF13 || "";
+        document.getElementById('tarikhUF14').value = res.tarikhUF14 || "";
+        onTukarGredSemasa();
+      } else { alert("[ SYS_ERROR ] " + res.mesej); }
+    }).semakMaklumatStaf(no);
+  }
+
+  function simpanGredBaru() {
+    var gredBaru = document.getElementById('paparGred').value;
+    var emelStaff = document.getElementById('autoEmail').value;
+    var namaStaff = document.getElementById('paparNama').innerText;
+
+    var tarikhObj = (gredBaru === "0")
+      ? { uf10: "", uf12: "", uf13: "", uf14: "" }
+      : {
+          uf10: document.getElementById('tarikhUF10').value,
+          uf12: document.getElementById('tarikhUF12').value,
+          uf13: document.getElementById('tarikhUF13').value,
+          uf14: document.getElementById('tarikhUF14').value
+        };
+
+    var btn = document.getElementById('btnUpdateGred');
+    btn.innerHTML = "SAVING..."; btn.disabled = true;
+    google.script.run.withSuccessHandler(function(res) {
+      btn.innerHTML = "SAHKAN & SIMPAN GRED (OVERRIDE_DATA)"; btn.disabled = false;
+      if(res.status === "OK") {
+        document.getElementById('notiGred').classList.remove('d-none');
+        setTimeout(function() { document.getElementById('notiGred').classList.add('d-none'); }, 4000);
+        alert("[ SYS_MSG ] Rekod gred & tarikh kenaikan berjaya disimpan. E-mel notifikasi telah dihantar.");
+      } else { alert("[ SYS_ERROR ] " + res.mesej); }
+    }).kemaskiniGredStaf(stafSemasa, gredBaru, emelStaff, namaStaff, tarikhObj);
+  }
+
+  function masukDashboard() {
+    document.getElementById('profilArea').style.display = 'none';
+    document.getElementById('mainHeader').style.display = 'none'; 
+    segarkanData();
+  }
+
+  function segarkanData() {
+    var btnRef = document.getElementById('btnRefresh');
+    if(btnRef) { btnRef.innerHTML = "[ Syncing... ]"; btnRef.disabled = true; }
+    
+    google.script.run.withSuccessHandler(function(res) {
+      if(btnRef) { btnRef.innerHTML = "[ Refresh_Data ]"; btnRef.disabled = false; }
+      
+      document.getElementById('dashboardPanel').style.display = 'block';
+      triggerPageAnimation('dashboardPanel');
+      
+      var alertBox = document.getElementById('alertTunggakanBox');
+      alertBox.classList.remove('d-none');
+      
+      var avatarImg = '<img src="' + userGambarSemasa + '" class="alert-avatar flex-shrink-0">';
+
+      if(res.adaTunggakan) {
+        var htmlPecahan = '';
+        if (res.pecahan && res.pecahan.length > 0) {
+          htmlPecahan += '<div class="breakdown-box">';
+          htmlPecahan += '<div class="orbitron fw-bold mb-1" style="color:var(--neon-yellow); font-size:0.72rem;">PECAHAN KIRAAN TUNGGAKAN (' + res.bulanTunggak + ' BULAN):</div>';
+          res.pecahan.forEach(function(p) {
+            var tempoh = (p.mula === p.tamat) ? p.mula : (p.mula + ' – ' + p.tamat);
+            htmlPecahan += '<div class="text-white mb-1">• <b>' + tempoh + '</b> (' + p.bilBulan + ' bln × RM ' + Number(p.kadar).toFixed(2) + ' [' + p.gred + ']) = <b style="color:var(--neon-yellow);">RM ' + Number(p.subtotal).toFixed(2) + '</b></div>';
+          });
+          htmlPecahan += '<div class="mt-1" style="font-size:0.72rem; color:var(--text-muted);">* Jika tarikh kenaikan gred tidak tepat, klik [ BACK ] ke profil untuk kemas kini.</div>';
+          htmlPecahan += '</div>';
+        }
+
+        alertBox.className = "radar-alert radar-danger animate-glitch-in";
+        alertBox.innerHTML = '<div class="d-flex flex-column flex-md-row align-items-center gap-3 w-100 text-center text-md-start">' + avatarImg + '<div class="radar-scanner flex-shrink-0"></div>' +
+                             '<div class="flex-grow-1">' +
+                               '<div class="orbitron fw-bold" style="color:var(--neon-red); letter-spacing:2px; font-size:1rem;">! WARNING: OVERDUE_DETECTED !</div>' +
+                               '<div class="amount-badge mt-2">RM ' + res.totalTunggak + '</div>' +
+                               '<div class="mt-2 fw-bold" style="color:#ffffff; font-size: 0.9rem;">Outstanding contribution cycle detected. Initiate and authorize settlement immediately.</div>' +
+                               htmlPecahan +
+                             '</div></div>';
+      } else {
+        alertBox.className = "radar-alert radar-success animate-glitch-in";
+        var secureMsg = res.kadarBulanan == 0 ? "EXEMPTED. No contribution required for UF9 (RM 0.00)." : "Database verified. All contribution logs up to date.";
+        
+        alertBox.innerHTML = '<div class="d-flex flex-column flex-md-row align-items-center gap-3 w-100 text-center text-md-start">' + avatarImg + '<div class="radar-scanner flex-shrink-0"></div>' +
+                             '<div class="flex-grow-1">' +
+                               '<div class="orbitron fw-bold" style="color:var(--neon-green); letter-spacing:2px; font-size:1rem;">STATUS: SECURE</div>' +
+                               '<div class="amount-badge mt-2" style="font-size:2rem;">ZERO ARREARS</div>' +
+                               '<div class="mt-2 fw-bold" style="color:#ffffff; font-size: 0.9rem;">' + secureMsg + '</div>' +
+                             '</div></div>';
+      }
+      
+      paparJadualTransaksi(res.sejarah);
+    }).logInPengguna(stafSemasa);
+  }
+
+  function paparJadualTransaksi(senarai) {
+    var area = document.getElementById('displayArea');
+    if(!senarai || senarai.length === 0) {
+      area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-cyan-dim); color:var(--neon-cyan);'>NO LOG DATA FOUND.</div>"; return;
+    }
+    
+    var h = '<div class="table-container"><table class="table-cyber align-middle">';
+    h += '<thead><tr><th>TGL / RM</th><th>LOG DETAIL</th><th class="text-center">SYS.STATUS</th></tr></thead><tbody>';
+    
+    senarai.forEach(function(r) {
+      var lencana = (r.status === "To Be Verified") ? "status-pending" : ((r.status === "Rejected Transaction") ? "status-rejected" : "status-approved");
+      
+      var teksKeterangan = r.keterangan;
+      var urlResit = "";
+      var matchResit = teksKeterangan.match(/(Fail Resit:\s*|Resit:\s*)(https?:\/\/[^\s]+)/i);
+      
+      if(matchResit) {
+        urlResit = matchResit[2];
+        teksKeterangan = teksKeterangan.replace(matchResit[0], "").trim();
+      }
+      
+      var htmlDetail = '<div class="fw-medium" style="min-width:250px; color:#e2e8f0; font-size: 0.9rem;">' + teksKeterangan + '</div>';
+      if(urlResit) {
+        htmlDetail += '<a href="'+urlResit+'" target="_blank" class="resit-btn mt-3">[ VIEW_ATTACHMENT ]</a>';
+      }
+
+      h += '<tr>' +
+           '<td>' +
+             '<div class="mb-2 orbitron fw-bold" style="color:var(--neon-cyan); opacity:0.9; font-size:0.8rem; min-width: 90px;">' + r.tarikh + '</div>' +
+             '<div class="orbitron fw-bold" style="font-size:1.2rem; color:#fff;">RM ' + r.jumlah + '</div>' +
+           '</td>' +
+           '<td>' + htmlDetail + '</td>' +
+           '<td class="text-center"><span class="status-badge ' + lencana + '">' + r.status + '</span></td>' +
+           '</tr>';
+    });
+    h += '</tbody></table></div>';
+    area.innerHTML = h;
+  }
+
+  // MUAT NAIK RESIT BASE64 (BERFUNGSI 100% DI GITHUB PAGES & GAS)
+  function handleFormPenyerahan(event) {
+    event.preventDefault();
+    
+    var formElement = document.getElementById('paymentForm');
+    var fileInput = formElement.querySelector('input[name="resitFile"]');
+    if (!fileInput.files || fileInput.files.length === 0) {
+      alert("[ SYS_ERROR ] RECEIPT_FILE ATTACHMENT COMPULSORY!");
+      return;
+    }
+
+    var file = fileInput.files[0];
+    if (file.size > 10 * 1024 * 1024) {
+      alert("[ SYS_ERROR ] Saiz fail melebihi had maksimum 10MB.");
+      return;
+    }
+
+    document.getElementById('loaderSubmit').classList.remove('d-none');
+    document.getElementById('btnHantarBayar').disabled = true;
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var base64Data = e.target.result.split(',')[1];
+      var payload = {
+        namaUser: document.getElementById('hiddenNama').value,
+        noStafUser: document.getElementById('hiddenNoStaf').value,
+        emailUser: document.getElementById('hiddenEmailModal').value,
+        bulanMula: formElement.bulanMula.value,
+        tahunMula: formElement.tahunMula.value,
+        bulanTamat: formElement.bulanTamat.value,
+        tahunTamat: formElement.tahunTamat.value,
+        jumlahBayan: formElement.jumlahBayan.value,
+        tarikhTransaksi: formElement.tarikhTransaksi.value,
+        fileName: file.name,
+        fileMimeType: file.type,
+        fileBase64: base64Data
+      };
+
+      google.script.run.withSuccessHandler(function(res) {
+        document.getElementById('loaderSubmit').classList.add('d-none');
+        document.getElementById('btnHantarBayar').disabled = false;
+        alert("[ SYS_MSG ] " + res.mesej);
+        
+        if(res.status === "OK") {
+          formElement.reset();
+          var modalEl = document.getElementById('modalBayaran');
+          var modal = bootstrap.Modal.getInstance(modalEl);
+          if (modal) modal.hide();
+          segarkanData();
+        }
+      }).hantarBayaran(payload);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ======================================
+  // FUNGSI ADMIN CORE NODE (2 TAB)
+  // ======================================
+  function bukaAdminPanel() {
+    document.getElementById('loginArea').style.display = 'none';
+    document.getElementById('adminArea').style.display = 'block';
+    document.getElementById('adminLogin').style.display = 'block';
+    document.getElementById('adminDashboard').classList.add('d-none');
+    document.getElementById('adminPin').value = "";
+    triggerPageAnimation('adminArea');
+  }
+
+  function verifyAdmin() {
+    var pin = document.getElementById('adminPin').value;
+    if(!pin) { alert("ENTER PIN."); return; }
+    
+    document.getElementById('loaderAdmin').classList.remove('d-none');
+    google.script.run.withSuccessHandler(function(res) {
+      document.getElementById('loaderAdmin').classList.add('d-none');
+      if(res.status === "OK") {
+        currentPin = pin;
+        document.getElementById('adminLogin').style.display = 'none';
+        document.getElementById('adminDashboard').classList.remove('d-none');
+        tukarTabAdmin('pending');
+        paparAdminTable(res.data);
+      } else { alert("[ SYS_ERROR ] " + res.mesej); }
+    }).adminGetPending(pin);
+  }
+
+  function tukarTabAdmin(tab) {
+    document.getElementById('adminTabPending').classList.toggle('d-none', tab !== 'pending');
+    document.getElementById('adminTabArrears').classList.toggle('d-none', tab !== 'arrears');
+    document.getElementById('tabBtnPending').classList.toggle('active-tab', tab === 'pending');
+    document.getElementById('tabBtnArrears').classList.toggle('active-tab', tab === 'arrears');
+
+    if (tab === 'arrears') {
+      muatArrearsSummary();
+    }
+  }
+
+  function paparAdminTable(senarai) {
+    var area = document.getElementById('adminTableArea');
+    if(!senarai || senarai.length === 0) {
+      area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-yellow); color:var(--neon-yellow);'>ALL LOGS VERIFIED. NO PENDING FILES.</div>"; return;
+    }
+    
+    var h = '<div class="table-container"><table class="table-cyber align-middle">';
+    h += '<thead><tr><th>TGL / RM</th><th>USER INFO & DETAIL</th><th class="text-center">ACTION</th></tr></thead><tbody>';
+    
+    senarai.forEach(function(r) {
+      var teksKeterangan = r.keterangan;
+      var urlResit = "";
+      var matchResit = teksKeterangan.match(/(Fail Resit:\s*|Resit:\s*)(https?:\/\/[^\s]+)/i);
+      if(matchResit) {
+        urlResit = matchResit[2];
+        teksKeterangan = teksKeterangan.replace(matchResit[0], "").trim();
+      }
+      
+      var htmlDetail = '<div class="fw-bold mb-1" style="color:var(--neon-cyan);">' + r.nama + ' [' + r.noStaf + ']</div>';
+      htmlDetail += '<div class="small text-white" style="min-width: 200px;"><span class="badge bg-warning text-dark me-1">BARU</span> ' + teksKeterangan + '</div>';
+      
+      if(urlResit) {
+        var idMatch = urlResit.match(/[-\w]{25,}/);
+        if (idMatch) {
+          var previewUrl = "https://drive.google.com/thumbnail?id=" + idMatch[0] + "&sz=w600";
+          htmlDetail += '<div class="mt-2">' +
+                          '<a href="' + urlResit + '" target="_blank">' +
+                            '<img src="' + previewUrl + '" alt="Preview Resit" onerror="this.style.display=\'none\'" ' +
+                            'style="max-width: 220px; max-height: 220px; width: 100%; object-fit: cover; border: 1px solid var(--neon-yellow); border-radius: 6px; display: block; cursor: pointer;">' +
+                          '</a>' +
+                        '</div>';
+        }
+        htmlDetail += '<a href="'+urlResit+'" target="_blank" class="resit-btn mt-2 border-warning text-warning">[ VIEW_ATTACHMENT ]</a>';
+      }
+
+      htmlDetail += '<div class="mt-3 p-2" style="background: rgba(16, 185, 129, 0.08); border-left: 3px solid var(--neon-green); font-size: 0.78rem;">';
+      htmlDetail += '<div class="orbitron fw-bold mb-1" style="color: var(--neon-green); font-size: 0.7rem;">PREVIOUS_APPROVED_LOGS:</div>';
+      if (r.sejarahLama && r.sejarahLama.length > 0) {
+        r.sejarahLama.forEach(function(hist) {
+          htmlDetail += '<div class="text-light mb-1">• <b>' + hist.keterangan + '</b> <span style="color:var(--text-muted);">(RM ' + hist.jumlah + ' | ' + hist.tarikh + ')</span></div>';
+        });
+      } else {
+        htmlDetail += '<div style="color: var(--text-muted); font-style: italic;">Tiada rekod bayaran terdahulu.</div>';
+      }
+      htmlDetail += '</div>';
+
+      h += '<tr>' +
+           '<td>' +
+             '<div class="mb-2 orbitron fw-bold" style="color:var(--neon-cyan); font-size:0.8rem; min-width: 90px;">' + r.tarikh + '</div>' +
+             '<div class="orbitron fw-bold" style="font-size:1.2rem; color:#fff;">RM ' + r.jumlah + '</div>' +
+           '</td>' +
+           '<td>' + htmlDetail + '</td>' +
+           '<td class="text-center">' +
+              '<button class="btn btn-sm btn-outline-success orbitron fw-bold mb-2 d-block w-100" onclick="updateAdminStatus('+r.row+',\'approve\')">APPROVE</button>' +
+              '<button class="btn btn-sm btn-outline-danger orbitron fw-bold d-block w-100" onclick="updateAdminStatus('+r.row+',\'reject\')">REJECT</button>' +
+           '</td>' +
+           '</tr>';
+    });
+    h += '</tbody></table></div>';
+    area.innerHTML = h;
+  }
+
+  function updateAdminStatus(baris, tindakan) {
+    var ulasan = "";
+    if (tindakan === 'reject') {
+      ulasan = prompt("[ SYS_PROMPT ] ENTER REJECTION REASON (OPTIONAL):", "Bukti bayaran tidak jelas / Amaun tidak tepat.");
+      if (ulasan === null) return; 
+    } else {
+      if(!confirm("CONFIRM ACTION: APPROVE?")) return;
+    }
+
+    google.script.run.withSuccessHandler(function(res) {
+      alert("[ SYS_MSG ] " + res.mesej);
+      verifyAdmin(); 
+    }).adminUpdateAction(baris, tindakan, currentPin, ulasan);
+  }
+
+  // ======================================
+  // TAB 2: ARREARS SUMMARY & REMINDER
+  // ======================================
+  function muatArrearsSummary() {
+    document.getElementById('loaderArrears').classList.remove('d-none');
+    document.getElementById('arrearsSummaryContent').classList.add('d-none');
+
+    google.script.run.withSuccessHandler(function(res) {
+      document.getElementById('loaderArrears').classList.add('d-none');
+      if (res.status !== "OK") {
+        alert("[ SYS_ERROR ] " + res.mesej);
+        return;
+      }
+
+      senaraiArrearsGlobal = res.senarai || [];
+      document.getElementById('statJumlahStaf').innerText = res.jumlahStaf + " ORANG";
+      document.getElementById('statJumlahRM').innerText = "RM " + res.jumlahKeseluruhanRM;
+      document.getElementById('chkSelectAllArrears').checked = false;
+      document.getElementById('arrearsSummaryContent').classList.remove('d-none');
+
+      paparJadualArrears(senaraiArrearsGlobal);
+      kemaskiniBilDipilih();
+    }).adminGetArrearsSummary(currentPin);
+  }
+
+  function paparJadualArrears(senarai) {
+    var area = document.getElementById('arrearsTableArea');
+    if (!senarai || senarai.length === 0) {
+      area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-green); color:var(--neon-green);'>TIADA STAF BERTUNGGAKAN. SEMUA REKOD TERKINI!</div>";
+      return;
+    }
+
+    var h = '<div class="table-container"><table class="table-cyber align-middle">';
+    h += '<thead><tr><th class="text-center" style="width:45px;">PILIH</th><th>PEGAWAI / GRED</th><th>PECAHAN TUNGGAKAN</th><th class="text-end">JUMLAH</th></tr></thead><tbody>';
+
+    senarai.forEach(function(u, idx) {
+      var tiadaEmel = !u.emel || u.emel.trim() === "";
+      var pecHtml = "";
+      if (u.pecahan && u.pecahan.length > 0) {
+        u.pecahan.forEach(function(p) {
+          var t = (p.mula === p.tamat) ? p.mula : (p.mula + " – " + p.tamat);
+          pecHtml += '<div class="small" style="color:#e2e8f0;">• ' + t + ' (' + p.bilBulan + ' bln × RM' + p.kadar + ')</div>';
+        });
+      }
+
+      h += '<tr>' +
+           '<td class="text-center"><input type="checkbox" class="form-check-input chk-arrears-item" data-idx="' + idx + '" ' + (tiadaEmel ? 'disabled title="Tiada alamat e-mel"' : '') + ' onchange="kemaskiniBilDipilih()" style="cursor:pointer;"></td>' +
+           '<td>' +
+             '<div class="fw-bold" style="color:var(--neon-cyan);">' + u.nama + '</div>' +
+             '<div class="small text-white">' + u.noStaf + ' • <span class="badge bg-secondary">' + u.gredLabel + '</span></div>' +
+             '<div class="small" style="color:' + (tiadaEmel ? 'var(--neon-red)' : 'var(--text-muted)') + ';">' + (tiadaEmel ? 'Tiada e-mel' : u.emel) + '</div>' +
+           '</td>' +
+           '<td>' + pecHtml + '</td>' +
+           '<td class="text-end">' +
+             '<div class="orbitron fw-bold" style="color:var(--neon-red); font-size:1.05rem;">RM ' + u.totalTunggak + '</div>' +
+             '<div class="small text-muted">' + u.bulanTunggak + ' bulan</div>' +
+           '</td>' +
+           '</tr>';
+    });
+
+    h += '</tbody></table></div>';
+    area.innerHTML = h;
+  }
+
+  function toggleSemuaArrears(masterChk) {
+    document.querySelectorAll('.chk-arrears-item:not(:disabled)').forEach(function(cb) {
+      cb.checked = masterChk.checked;
+    });
+    kemaskiniBilDipilih();
+  }
+
+  function kemaskiniBilDipilih() {
+    var bil = document.querySelectorAll('.chk-arrears-item:checked').length;
+    var el = document.getElementById('bilDipilih');
+    if (el) el.innerText = bil;
+  }
+
+  function hantarReminderTerpilih() {
+    var dipilih = [];
+    document.querySelectorAll('.chk-arrears-item:checked').forEach(function(cb) {
+      var idx = parseInt(cb.getAttribute('data-idx'), 10);
+      if (senaraiArrearsGlobal[idx]) dipilih.push(senaraiArrearsGlobal[idx]);
+    });
+
+    if (dipilih.length === 0) {
+      alert("[ SYS_INFO ] Sila tandakan sekurang-kurangnya seorang staf untuk menghantar e-mel peringatan.");
+      return;
+    }
+
+    if (!confirm("SAHKAN PENGHANTARAN E-MEL PERINGATAN?\n\nJumlah penerima: " + dipilih.length + " staf.\nE-mel peringatan berserta pecahan tunggakan akan dihantar terus ke peti masuk masing-masing.")) {
+      return;
+    }
+
+    var btn = document.getElementById('btnHantarReminder');
+    btn.disabled = true;
+    btn.innerText = "SENDING...";
+
+    google.script.run.withSuccessHandler(function(res) {
+      btn.disabled = false;
+      btn.innerText = "✉ SEND REMINDER TO SELECTED";
+      alert("[ SYS_MSG ] " + res.mesej);
+    }).adminSendReminders(currentPin, dipilih);
+  }
+
+  function logKeluarAdmin() {
+    currentPin = "";
+    kembaliKeLogin();
+  }
+</script>
+</body>
+</html>
