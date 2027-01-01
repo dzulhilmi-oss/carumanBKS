@@ -308,12 +308,9 @@
             </select>
 
             <div id="kotakTarikhGred" class="grade-history-box">
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                <span class="orbitron fw-bold" style="font-size:0.75rem; color:var(--neon-yellow);">REKOD BULAN KENAIKAN GRED (4-4-3 TAHUN)</span>
-                <button type="button" class="btn btn-sm btn-outline-warning orbitron fw-bold" style="font-size:0.68rem;" onclick="autoJanaTarikh443(true)">⚡ AUTO-JANA 4-4-3</button>
-              </div>
-              <div class="small mb-3" style="color:var(--text-muted); font-size:0.78rem;">
-                Masukkan bulan kenaikan bagi <b>gred semasa</b> anda. Gred sebelumnya akan diisi automatik (boleh diedit). Gred jangkaan akan dikunci (🔒) sehingga anda sahkan kenaikan gred di atas.
+              <div class="orbitron fw-bold mb-2" style="font-size:0.75rem; color:var(--neon-yellow);">TARIKH KENAIKAN GRED</div>
+              <div class="small mb-3" id="notaAutoTarikh" style="color:var(--text-muted); font-size:0.78rem;">
+                Masukkan bulan kenaikan bagi <b>gred semasa</b> anda — tarikh gred lain akan dikira secara automatik. <b>Sila ubah mana-mana tarikh jika tidak tepat.</b>
               </div>
               <div class="row g-2">
                 <div class="col-6">
@@ -321,19 +318,21 @@
                   <input type="month" id="tarikhUF10" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('8')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" id="lblUF12" style="font-size:0.7rem;">UF12 (RM 11) [+4 THN]</label>
+                  <label class="orbitron mb-1" id="lblUF12" style="font-size:0.7rem;">UF12 (RM 11)</label>
                   <input type="month" id="tarikhUF12" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('11')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" id="lblUF13" style="font-size:0.7rem;">UF13 (RM 12) [+4 THN]</label>
+                  <label class="orbitron mb-1" id="lblUF13" style="font-size:0.7rem;">UF13 (RM 12)</label>
                   <input type="month" id="tarikhUF13" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('12')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" id="lblUF14" style="font-size:0.7rem;">UF14 (RM 16) [+3 THN]</label>
+                  <label class="orbitron mb-1" id="lblUF14" style="font-size:0.7rem;">UF14 (RM 16)</label>
                   <input type="month" id="tarikhUF14" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('16')">
                 </div>
               </div>
             </div>
+
+            <button class="btn-cyber w-100 mt-3 fw-bold" onclick="simpanGredBaru()" type="button" id="btnUpdateGred" style="font-size:0.85rem;">SAHKAN & SIMPAN GRED</button>
 
             <button class="btn-cyber w-100 mt-3 fw-bold" onclick="simpanGredBaru()" type="button" id="btnUpdateGred" style="font-size:0.85rem;">SAHKAN & SIMPAN GRED (OVERRIDE_DATA)</button>
             <div class="small orbitron mt-2 d-none text-center fw-bold" style="color: var(--neon-green);" id="notiGred">DATABASE_OVERWRITE_SUCCESS.</div>
@@ -701,69 +700,10 @@
     return y + "-" + m;
   }
 
-  function setKunciTarikhGred(gredVal) {
-    var g = parseInt(gredVal, 10) || 0;
-    var fields = [
-      { id: 'tarikhUF10', lbl: 'lblUF10', baseTxt: 'UF10 (RM 8)', minG: 8 },
-      { id: 'tarikhUF12', lbl: 'lblUF12', baseTxt: 'UF12 (RM 11) [+4 THN]', minG: 11 },
-      { id: 'tarikhUF13', lbl: 'lblUF13', baseTxt: 'UF13 (RM 12) [+4 THN]', minG: 12 },
-      { id: 'tarikhUF14', lbl: 'lblUF14', baseTxt: 'UF14 (RM 16) [+3 THN]', minG: 16 }
-    ];
-
-    fields.forEach(function(f) {
-      var inp = document.getElementById(f.id);
-      var lbl = document.getElementById(f.lbl);
-      var isFrozen = g < f.minG;
-      if (inp) {
-        inp.readOnly = isFrozen;
-        inp.disabled = isFrozen;
-        inp.classList.toggle('frozen-field', isFrozen);
-      }
-      if (lbl) {
-        lbl.innerText = isFrozen ? ('🔒 ' + f.baseTxt + ' (JANGKAAN)') : f.baseTxt;
-      }
-    });
-  }
-
   function onTukarGredSemasa() {
     var val = document.getElementById('paparGred').value;
     document.getElementById('kotakTarikhGred').style.display = (val === "0") ? "none" : "block";
     setKunciTarikhGred(val);
-  }
-
-  function autoKiraDariAnchor(gredDiubah) {
-    var gredSemasa = document.getElementById('paparGred').value;
-    if (gredDiubah !== gredSemasa) return;
-    autoJanaTarikh443(false);
-  }
-
-  function autoJanaTarikh443(tunjukAmaran) {
-    var gredSemasa = document.getElementById('paparGred').value;
-    var u10 = document.getElementById('tarikhUF10').value;
-    var u12 = document.getElementById('tarikhUF12').value;
-    var u13 = document.getElementById('tarikhUF13').value;
-    var u14 = document.getElementById('tarikhUF14').value;
-
-    var baseUF10 = "";
-    if (gredSemasa === "16" && u14) baseUF10 = tambahTahunYM(u14, -11);
-    else if (gredSemasa === "12" && u13) baseUF10 = tambahTahunYM(u13, -8);
-    else if (gredSemasa === "11" && u12) baseUF10 = tambahTahunYM(u12, -4);
-    else if (gredSemasa === "8" && u10) baseUF10 = u10;
-    else if (u10) baseUF10 = u10;
-    else if (u12) baseUF10 = tambahTahunYM(u12, -4);
-    else if (u13) baseUF10 = tambahTahunYM(u13, -8);
-    else if (u14) baseUF10 = tambahTahunYM(u14, -11);
-
-    if (!baseUF10) {
-      if (tunjukAmaran) alert("[ SYS_INFO ] Sila isi bulan/tahun kenaikan bagi gred semasa anda terlebih dahulu.");
-      return;
-    }
-
-    document.getElementById('tarikhUF10').value = baseUF10;
-    document.getElementById('tarikhUF12').value = tambahTahunYM(baseUF10, 4);
-    document.getElementById('tarikhUF13').value = tambahTahunYM(baseUF10, 8);
-    document.getElementById('tarikhUF14').value = tambahTahunYM(baseUF10, 11);
-    setKunciTarikhGred(gredSemasa);
   }
 
   function semakProfil() {
@@ -808,10 +748,78 @@
     }).semakMaklumatStaf(no);
   }
 
+  function setKunciTarikhGred(gredVal) {
+    var g = parseInt(gredVal, 10) || 0;
+    var fields = [
+      { id: 'tarikhUF10', lbl: 'lblUF10', baseTxt: 'UF10 (RM 8)', minG: 8 },
+      { id: 'tarikhUF12', lbl: 'lblUF12', baseTxt: 'UF12 (RM 11)', minG: 11 },
+      { id: 'tarikhUF13', lbl: 'lblUF13', baseTxt: 'UF13 (RM 12)', minG: 12 },
+      { id: 'tarikhUF14', lbl: 'lblUF14', baseTxt: 'UF14 (RM 16)', minG: 16 }
+    ];
+
+    fields.forEach(function(f) {
+      var inp = document.getElementById(f.id);
+      var lbl = document.getElementById(f.lbl);
+      var isFrozen = g < f.minG;
+      if (inp) {
+        inp.readOnly = isFrozen;
+        inp.disabled = isFrozen;
+        inp.classList.toggle('frozen-field', isFrozen);
+      }
+      if (lbl) {
+        lbl.innerText = isFrozen ? ('🔒 ' + f.baseTxt + ' (JANGKAAN)') : f.baseTxt;
+      }
+    });
+  }
+
+  function autoKiraDariAnchor(gredDiubah) {
+    var gredSemasa = document.getElementById('paparGred').value;
+    // Hanya auto-kira jika pengguna mengubah kotak GRED SEMASA mereka.
+    // Jika pengguna edit gred terdahulu (cth: ubah UF10 ke Dis 2021), biarkan kekal tanpa ganggu UF12.
+    if (gredDiubah !== gredSemasa) return;
+    autoJanaTarikh443(false);
+
+    var nota = document.getElementById('notaAutoTarikh');
+    if (nota) {
+      nota.innerHTML = '<span style="color:var(--neon-yellow);">✓ Tarikh gred lain telah dikira automatik. Sila ubah mana-mana tarikh jika tidak tepat (cth: kenaikan awal/lewat).</span>';
+    }
+  }
+
+  function autoJanaTarikh443(hanyaIsiKosong) {
+    var gredSemasa = document.getElementById('paparGred').value;
+    var u10 = document.getElementById('tarikhUF10').value;
+    var u12 = document.getElementById('tarikhUF12').value;
+    var u13 = document.getElementById('tarikhUF13').value;
+    var u14 = document.getElementById('tarikhUF14').value;
+
+    var baseUF10 = "";
+    if (gredSemasa === "16" && u14) baseUF10 = tambahTahunYM(u14, -11);
+    else if (gredSemasa === "12" && u13) baseUF10 = tambahTahunYM(u13, -8);
+    else if (gredSemasa === "11" && u12) baseUF10 = tambahTahunYM(u12, -4);
+    else if (gredSemasa === "8" && u10) baseUF10 = u10;
+    else if (u10) baseUF10 = u10;
+    else if (u12) baseUF10 = tambahTahunYM(u12, -4);
+    else if (u13) baseUF10 = tambahTahunYM(u13, -8);
+    else if (u14) baseUF10 = tambahTahunYM(u14, -11);
+
+    if (!baseUF10) return;
+
+    if (!hanyaIsiKosong || !u10) document.getElementById('tarikhUF10').value = baseUF10;
+    if (!hanyaIsiKosong || !u12) document.getElementById('tarikhUF12').value = tambahTahunYM(baseUF10, 4);
+    if (!hanyaIsiKosong || !u13) document.getElementById('tarikhUF13').value = tambahTahunYM(baseUF10, 8);
+    if (!hanyaIsiKosong || !u14) document.getElementById('tarikhUF14').value = tambahTahunYM(baseUF10, 11);
+    setKunciTarikhGred(gredSemasa);
+  }
+
   function simpanGredBaru() {
     var gredBaru = document.getElementById('paparGred').value;
     var emelStaff = document.getElementById('autoEmail').value;
     var namaStaff = document.getElementById('paparNama').innerText;
+
+    // Auto-lengkapkan mana-mana kotak tarikh yang masih kosong tanpa menimpa edit manual pengguna
+    if (gredBaru !== "0") {
+      autoJanaTarikh443(true);
+    }
 
     var tarikhObj = (gredBaru === "0")
       ? { uf10: "", uf12: "", uf13: "", uf14: "" }
@@ -825,7 +833,7 @@
     var btn = document.getElementById('btnUpdateGred');
     btn.innerHTML = "SAVING..."; btn.disabled = true;
     google.script.run.withSuccessHandler(function(res) {
-      btn.innerHTML = "SAHKAN & SIMPAN GRED (OVERRIDE_DATA)"; btn.disabled = false;
+      btn.innerHTML = "SAHKAN & SIMPAN GRED"; btn.disabled = false;
       if(res.status === "OK") {
         document.getElementById('notiGred').classList.remove('d-none');
         setTimeout(function() { document.getElementById('notiGred').classList.add('d-none'); }, 4000);
