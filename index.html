@@ -3,7 +3,7 @@
 <head>
   <base target="_top">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistem Caruman Elaun Keraian Pegawai Farmasi - BKS HPUSM</title>
+  <title>BKS+ Pay • Jabatan Farmasi HPUSM</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
     .logo-img { height: 55px; }
     .logo-bks { height: 75px; }
     
-    .glitch-text { color: var(--neon-cyan); position: relative; text-shadow: 0 0 10px var(--neon-cyan); }
+    .glitch-text { color: var(--neon-cyan); position: relative; text-shadow: 0 0 12px var(--neon-cyan); }
     .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--panel-dark); }
     .glitch-text::before { left: 2px; text-shadow: -2px 0 var(--neon-red); clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
     .glitch-text::after { left: -2px; text-shadow: -2px 0 var(--neon-green); clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse; }
@@ -118,7 +118,6 @@
     .cyber-input::placeholder { color: rgba(255, 255, 255, 0.5) !important; }
     select.cyber-input option { background: var(--panel-dark); color: #ffffff; text-transform: uppercase; }
 
-    /* Gaya Input Dikunci (Expected Future Grade) */
     .cyber-input.frozen-field {
       background: rgba(5, 8, 16, 0.6) !important;
       border-color: rgba(148, 163, 184, 0.25) !important;
@@ -213,7 +212,7 @@
       .logo-wrapper { padding: 10px; gap: 10px; }
       .logo-img { height: 40px; }
       .logo-bks { height: 50px; }
-      h1.glitch-text { font-size: 1.3rem; }
+      h1.glitch-text { font-size: 1.5rem; }
       .top-user-bar { flex-direction: column; text-align: center; gap: 5px; padding: 10px; font-size: 0.75rem; }
       .radar-alert { flex-direction: column; text-align: center; padding: 20px 15px; }
       .alert-avatar { margin: 0 auto; }
@@ -232,7 +231,7 @@
 <div class="cyber-card animate-glitch-in" id="mainWrapper">
   
   <div id="globalUserBar" class="top-user-bar justify-content-between align-items-center">
-    <div>SYS_STATUS: ONLINE // ENCRYPTED_LINK_ACTIVE</div>
+    <div>BKS+ PAY // ENCRYPTED_LINK_ACTIVE</div>
     <div id="userBarName" class="text-white"></div>
   </div>
 
@@ -241,8 +240,8 @@
       <img src="https://i.postimg.cc/NMvL3fYM/USM-APEX-Ver-R-a60e5bef.webp" class="logo-img">
       <img src="https://i.postimg.cc/sDpybydB/1111.png" class="logo-bks">
     </div>
-    <h1 class="h3 mt-4 mb-1 orbitron glitch-text fw-bold" data-text="SEMAKAN CARUMAN KERAIAN">SEMAKAN CARUMAN KERAIAN</h1>
-    <div class="orbitron" style="font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 2px;">JABATAN FARMASI // HOSPITAL PAKAR USM</div>
+    <h1 class="h2 mt-4 mb-1 orbitron glitch-text fw-bold" data-text="BKS+ PAY">BKS+ PAY</h1>
+    <div class="orbitron" style="font-size: 0.78rem; color: var(--neon-cyan); letter-spacing: 2px;">CARUMAN ELAUN KERAIAN // JABATAN FARMASI HPUSM</div>
   </div>
 
   <div class="p-4 p-md-5">
@@ -371,7 +370,7 @@
     <!-- INTERFACE 4: ADMIN CORE NODE (3 TAB: DASHBOARD, PENDING, ARREARS & PDF) -->
     <div id="adminArea">
       <div class="mx-auto" style="max-width: 940px;">
-        <div class="section-title text-center border-0 ps-0 mb-4 fs-4" style="color: var(--neon-yellow); text-shadow: 0 0 15px var(--neon-yellow);">ADMIN_CORE_NODE</div>
+        <div class="section-title text-center border-0 ps-0 mb-4 fs-4" style="color: var(--neon-yellow); text-shadow: 0 0 15px var(--neon-yellow);">BKS+ PAY // ADMIN_CORE_NODE</div>
         
         <div id="adminLogin" class="text-center mx-auto" style="max-width: 400px;">
           <input type="password" id="adminPin" class="form-control cyber-input text-center fs-4 orbitron fw-bold mb-3" placeholder="ENTER_SYS_PIN" onkeypress="if(event.key==='Enter') verifyAdmin()">
@@ -507,7 +506,7 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header border-0 px-4 pt-4">
-        <h5 class="modal-title orbitron fw-bold" style="color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan);">DATA_UPLINK: SETTLEMENT_CONFIRMATION_NODE</h5>
+        <h5 class="modal-title orbitron fw-bold" style="color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan);">BKS+ PAY: SETTLEMENT_CONFIRMATION_NODE</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-4 p-md-5">
@@ -634,13 +633,11 @@
       var o2 = document.createElement('option'); o2.value = y; o2.text = y; tt.add(o2);
     }
 
-    // Set default cutoff month ke bulan semasa
     var now = new Date();
     var ymNow = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
     var cutoffInput = document.getElementById('adminCutoffMonth');
     if (cutoffInput) cutoffInput.value = ymNow;
 
-    // Muat Versi Sistem
     google.script.run.withSuccessHandler(function(info) {
       if (!info) return;
       var tagUI = VERSI_UI_GITHUB ? (" • " + VERSI_UI_GITHUB) : "";
@@ -648,7 +645,7 @@
       document.querySelectorAll('.versi-sistem-badge').forEach(function(el) { el.innerText = teks; });
     }).dapatkanVersiSistem();
 
-    // Tracker Dashboard
+    // Tracker Dashboard (Dikekalkan agar padan dengan tab AppsData)
     const NAMA_APPS_INI = "Sistem Caruman Elaun Keraian Pegawai Farmasi - BKS HPUSM";
     google.script.run.rekodDanPingDashboard(NAMA_APPS_INI, true);
     setInterval(function() {
@@ -735,7 +732,6 @@
 
   function autoKiraDariAnchor(gredDiubah) {
     var gredSemasa = document.getElementById('paparGred').value;
-    // Hanya auto-jana apabila pengguna mengisi kotak gred semasa mereka
     if (gredDiubah !== gredSemasa) return;
     autoJanaTarikh443(false);
   }
@@ -934,7 +930,6 @@
     area.innerHTML = h;
   }
 
-  // MUAT NAIK RESIT BASE64 (BERFUNGSI 100% DI GITHUB PAGES & GAS)
   function handleFormPenyerahan(event) {
     event.preventDefault();
     
@@ -990,7 +985,7 @@
   }
 
   // ======================================
-  // FUNGSI ADMIN CORE NODE (3 TAB: DASHBOARD, PENDING, ARREARS/PDF)
+  // FUNGSI ADMIN CORE NODE (3 TAB)
   // ======================================
   function bukaAdminPanel() {
     document.getElementById('loginArea').style.display = 'none';
@@ -1107,9 +1102,6 @@
     }).adminUpdateAction(baris, tindakan, currentPin, ulasan);
   }
 
-  // ======================================
-  // DASHBOARD & ARREARS SUMMARY + CUSTOM CUTOFF
-  // ======================================
   function muatArrearsSummary() {
     var cutoffYM = document.getElementById('adminCutoffMonth').value;
     document.getElementById('loaderDash').classList.remove('d-none');
@@ -1126,7 +1118,6 @@
 
       dataRingkasanAdmin = res;
 
-      // Isi Tab 1: Dashboard
       document.getElementById('dashTotalStaf').innerText = res.jumlahStafBerdaftar;
       document.getElementById('dashPending').innerText = res.bilPending;
       document.getElementById('badgePendingCount').innerText = res.bilPending;
@@ -1142,7 +1133,6 @@
                '</div></div>';
       }).join('');
 
-      // Isi Tab 3: Arrears & Reminder
       document.getElementById('lblCutoffBadge').innerText = res.cutoffLabel || "SEMASA";
       document.getElementById('statJumlahStaf').innerText = res.jumlahStafTunggak + " ORANG";
       document.getElementById('statJumlahRM').innerText = "RM " + res.jumlahKeseluruhanRM;
@@ -1236,7 +1226,7 @@
   }
 
   // ======================================
-  // EKSPORT LAPORAN PDF PROFESIONAL (UNTUK PELAPORAN BOS)
+  // EKSPORT LAPORAN PDF PROFESIONAL (BKS+ PAY)
   // ======================================
   function exportLaporanPDF() {
     if (!dataRingkasanAdmin) {
@@ -1268,7 +1258,7 @@
       });
     }
 
-    var htmlPDF = '<!DOCTYPE html><html lang="ms"><head><title>Laporan Caruman BKS HPUSM</title><style>' +
+    var htmlPDF = '<!DOCTYPE html><html lang="ms"><head><title>Laporan BKS+ Pay • HPUSM</title><style>' +
       '@page { size: A4 portrait; margin: 14mm; }' +
       'body { font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0; padding: 0; background: #fff; font-size: 12px; }' +
       '.no-print { background: #1e293b; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }' +
@@ -1292,13 +1282,13 @@
       '.sign-box { border-top: 1px solid #334155; padding-top: 8px; font-size: 11px; }' +
       '</style></head><body>' +
       '<div class="no-print">' +
-        '<span><b>Pratonton Laporan PDF</b> — Pilih "Save as PDF" pada tetingkap cetakan.</span>' +
+        '<span><b>Pratonton Laporan PDF (BKS+ Pay)</b> — Pilih "Save as PDF" pada tetingkap cetakan.</span>' +
         '<button class="btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>' +
       '</div>' +
       '<div class="report-header">' +
         '<img class="l1" src="https://i.postimg.cc/NMvL3fYM/USM-APEX-Ver-R-a60e5bef.webp">' +
         '<div class="header-center">' +
-          '<h1>LAPORAN STATUS CARUMAN ELAUN KERAIAN BKS</h1>' +
+          '<h1>BKS+ PAY — LAPORAN STATUS CARUMAN ELAUN KERAIAN</h1>' +
           '<h2>JABATAN FARMASI, HOSPITAL PAKAR UNIVERSITI SAINS MALAYSIA</h2>' +
           '<p>Tempoh Semakan: <b>Sehingga ' + d.cutoffLabel + '</b> &nbsp;|&nbsp; Tarikh Dijana: <b>' + tarikhJana + '</b></p>' +
         '</div>' +
