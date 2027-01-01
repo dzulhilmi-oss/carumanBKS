@@ -9,25 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
-    /* =========================================
-       TEMA HYBRID: SCI-FI CYBER + DARK FUTURISTIC
-       (V35.0 MASTER + GITHUB READY)
-       ========================================= */
     :root {
       --bg-dark: #050810; 
       --panel-dark: #0f1626; 
-      
       --neon-cyan: #00f2fe; 
       --neon-cyan-dim: rgba(0, 242, 254, 0.25);
-      
       --neon-green: #10b981; 
       --neon-green-dim: rgba(16, 185, 129, 0.25);
-      
       --neon-red: #ff003c; 
       --neon-red-dim: rgba(255, 0, 60, 0.25);
-
       --neon-yellow: #facc15;
-      
       --text-main: #ffffff;
       --text-muted: #cbd5e1;
     }
@@ -99,7 +90,6 @@
     .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--panel-dark); }
     .glitch-text::before { left: 2px; text-shadow: -2px 0 var(--neon-red); clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
     .glitch-text::after { left: -2px; text-shadow: -2px 0 var(--neon-green); clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse; }
-    
     @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 81px, 0); } 20% { clip: rect(62px, 9999px, 14px, 0); } 40% { clip: rect(29px, 9999px, 56px, 0); } 60% { clip: rect(87px, 9999px, 21px, 0); } 80% { clip: rect(54px, 9999px, 92px, 0); } 100% { clip: rect(22px, 9999px, 49px, 0); } }
     @keyframes glitch-anim-2 { 0% { clip: rect(65px, 9999px, 100px, 0); } 20% { clip: rect(15px, 9999px, 89px, 0); } 40% { clip: rect(83px, 9999px, 32px, 0); } 60% { clip: rect(42px, 9999px, 78px, 0); } 80% { clip: rect(98px, 9999px, 25px, 0); } 100% { clip: rect(31px, 9999px, 66px, 0); } }
     
@@ -120,13 +110,22 @@
     .btn-cyber-danger { background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 18px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px var(--neon-red-dim); }
     .btn-cyber-danger:hover { background: var(--neon-red); color: #fff; box-shadow: 0 0 25px var(--neon-red); }
 
-    .btn-cyber-warning { background: transparent; color: var(--neon-yellow); border: 1px solid var(--neon-yellow); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 18px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px rgba(250,204,21,0.25); }
+    .btn-cyber-warning { background: transparent; color: var(--neon-yellow); border: 1px solid var(--neon-yellow); font-family: 'Orbitron', sans-serif; font-weight: 600; padding: 10px 16px; text-transform: uppercase; letter-spacing: 1px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); transition: all 0.3s ease; box-shadow: 0 0 10px rgba(250,204,21,0.25); font-size: 0.75rem; }
     .btn-cyber-warning:hover, .btn-cyber-warning.active-tab { background: var(--neon-yellow); color: #000; box-shadow: 0 0 25px var(--neon-yellow); }
 
-    .cyber-input { background: rgba(15, 23, 42, 0.8) !important; border: 1px solid var(--neon-cyan-dim) !important; border-radius: 0 !important; color: #ffffff !important; padding: 11px !important; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: all 0.3s; text-transform: uppercase; font-weight: 500; color-scheme: dark; }
+    .cyber-input { background: rgba(15, 23, 42, 0.85) !important; border: 1px solid var(--neon-cyan-dim) !important; border-radius: 0 !important; color: #ffffff !important; padding: 11px !important; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: all 0.3s; text-transform: uppercase; font-weight: 500; color-scheme: dark; }
     .cyber-input:focus { border-color: var(--neon-cyan) !important; background: rgba(0, 242, 254, 0.1) !important; box-shadow: 0 0 15px var(--neon-cyan-dim) !important; }
     .cyber-input::placeholder { color: rgba(255, 255, 255, 0.5) !important; }
     select.cyber-input option { background: var(--panel-dark); color: #ffffff; text-transform: uppercase; }
+
+    /* Gaya Input Dikunci (Expected Future Grade) */
+    .cyber-input.frozen-field {
+      background: rgba(5, 8, 16, 0.6) !important;
+      border-color: rgba(148, 163, 184, 0.25) !important;
+      color: #94a3b8 !important;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
     
     .profile-avatar { width: 120px; height: 120px; object-fit: cover; border: 2px solid var(--neon-cyan); border-radius: 16px; box-shadow: 0 0 25px var(--neon-cyan-dim); margin: 0 auto 15px; display: block; }
     
@@ -169,7 +168,7 @@
 
     .summary-stat-card {
       background: rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--neon-yellow);
+      border: 1px solid var(--neon-cyan-dim);
       padding: 16px;
       text-align: center;
       clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
@@ -200,24 +199,8 @@
 
     label.orbitron { color: var(--neon-cyan) !important; font-size: 0.82rem; }
 
-    .versi-badge-footer {
-      text-align: center;
-      padding: 12px 15px 18px 15px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      border-top: 1px solid rgba(0, 242, 254, 0.12);
-    }
-    .versi-pill {
-      display: inline-block;
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid var(--neon-cyan-dim);
-      padding: 4px 12px;
-      border-radius: 999px;
-      color: var(--neon-cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.8px;
-    }
+    .versi-badge-footer { text-align: center; padding: 12px 15px 18px 15px; font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid rgba(0, 242, 254, 0.12); }
+    .versi-pill { display: inline-block; background: rgba(0, 242, 254, 0.08); border: 1px solid var(--neon-cyan-dim); padding: 4px 12px; border-radius: 999px; color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 0.8px; }
 
     .dashboard-panel, #profilArea, #adminArea { display: none; }
     .animate-glitch-in { animation: glitch-in 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
@@ -280,7 +263,7 @@
       </div>
     </div>
 
-    <!-- INTERFACE 2: USER PROFILE (DENGAN AUTO-KIRA 4-4-3 & EDITABLE) -->
+    <!-- INTERFACE 2: USER PROFILE (AUTO-KIRA 4-4-3 + FREEZE UNJURAN) -->
     <div id="profilArea">
       <div class="mx-auto" style="max-width: 600px;">
         <div class="p-3 p-md-4 panel-dark">
@@ -328,27 +311,27 @@
             <div id="kotakTarikhGred" class="grade-history-box">
               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                 <span class="orbitron fw-bold" style="font-size:0.75rem; color:var(--neon-yellow);">REKOD BULAN KENAIKAN GRED (4-4-3 TAHUN)</span>
-                <button type="button" class="btn btn-sm btn-outline-warning orbitron fw-bold" style="font-size:0.68rem;" onclick="autoJanaTarikh443()">⚡ AUTO-JANA 4-4-3</button>
+                <button type="button" class="btn btn-sm btn-outline-warning orbitron fw-bold" style="font-size:0.68rem;" onclick="autoJanaTarikh443(true)">⚡ AUTO-JANA 4-4-3</button>
               </div>
               <div class="small mb-3" style="color:var(--text-muted); font-size:0.78rem;">
-                Isi bulan/tahun bagi <b>gred semasa</b> anda, klik <b>AUTO-JANA 4-4-3</b> (auto kira ke depan & <i>backdate</i>). Jika kenaikan lewat/<i>pending</i>, sila edit terus bulan di bawah.
+                Masukkan bulan kenaikan bagi <b>gred semasa</b> anda. Gred sebelumnya akan diisi automatik (boleh diedit). Gred jangkaan akan dikunci (🔒) sehingga anda sahkan kenaikan gred di atas.
               </div>
               <div class="row g-2">
                 <div class="col-6">
-                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF10 (RM 8)</label>
-                  <input type="month" id="tarikhUF10" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                  <label class="orbitron mb-1" id="lblUF10" style="font-size:0.7rem;">UF10 (RM 8)</label>
+                  <input type="month" id="tarikhUF10" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('8')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF12 (RM 11) [+4 THN]</label>
-                  <input type="month" id="tarikhUF12" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                  <label class="orbitron mb-1" id="lblUF12" style="font-size:0.7rem;">UF12 (RM 11) [+4 THN]</label>
+                  <input type="month" id="tarikhUF12" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('11')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF13 (RM 12) [+4 THN]</label>
-                  <input type="month" id="tarikhUF13" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                  <label class="orbitron mb-1" id="lblUF13" style="font-size:0.7rem;">UF13 (RM 12) [+4 THN]</label>
+                  <input type="month" id="tarikhUF13" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('12')">
                 </div>
                 <div class="col-6">
-                  <label class="orbitron mb-1" style="font-size:0.7rem;">UF14 (RM 16) [+3 THN]</label>
-                  <input type="month" id="tarikhUF14" class="form-control cyber-input py-2" style="font-size:0.82rem;">
+                  <label class="orbitron mb-1" id="lblUF14" style="font-size:0.7rem;">UF14 (RM 16) [+3 THN]</label>
+                  <input type="month" id="tarikhUF14" class="form-control cyber-input py-2" style="font-size:0.82rem;" onchange="autoKiraDariAnchor('16')">
                 </div>
               </div>
             </div>
@@ -385,14 +368,14 @@
       </div>
     </div>
 
-    <!-- INTERFACE 4: ADMIN CORE NODE (2 TAB: PENDING & ARREARS REMINDER) -->
+    <!-- INTERFACE 4: ADMIN CORE NODE (3 TAB: DASHBOARD, PENDING, ARREARS & PDF) -->
     <div id="adminArea">
-      <div class="mx-auto" style="max-width: 920px;">
+      <div class="mx-auto" style="max-width: 940px;">
         <div class="section-title text-center border-0 ps-0 mb-4 fs-4" style="color: var(--neon-yellow); text-shadow: 0 0 15px var(--neon-yellow);">ADMIN_CORE_NODE</div>
         
         <div id="adminLogin" class="text-center mx-auto" style="max-width: 400px;">
           <input type="password" id="adminPin" class="form-control cyber-input text-center fs-4 orbitron fw-bold mb-3" placeholder="ENTER_SYS_PIN" onkeypress="if(event.key==='Enter') verifyAdmin()">
-          <button class="btn-cyber-warning w-100" onclick="verifyAdmin()">AUTHORIZE_LINK</button>
+          <button class="btn-cyber-warning w-100 py-3" onclick="verifyAdmin()">AUTHORIZE_LINK</button>
           <button class="btn btn-link text-muted mt-3" onclick="kembaliKeLogin()">[ BACK ]</button>
           <div id="loaderAdmin" class="mt-3 spinner-border text-warning d-none"></div>
         </div>
@@ -400,19 +383,80 @@
         <div id="adminDashboard" class="d-none animate-glitch-in">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <div class="d-flex flex-wrap gap-2">
-              <button id="tabBtnPending" class="btn-cyber-warning btn-sm active-tab" onclick="tukarTabAdmin('pending')">1. PENDING_VERIFICATION</button>
-              <button id="tabBtnArrears" class="btn-cyber-warning btn-sm" onclick="tukarTabAdmin('arrears')">2. ARREARS_SUMMARY & REMINDER</button>
+              <button id="tabBtnDash" class="btn-cyber-warning active-tab" onclick="tukarTabAdmin('dashboard')">1. DASHBOARD</button>
+              <button id="tabBtnPending" class="btn-cyber-warning" onclick="tukarTabAdmin('pending')">2. PENDING (<span id="badgePendingCount">0</span>)</button>
+              <button id="tabBtnArrears" class="btn-cyber-warning" onclick="tukarTabAdmin('arrears')">3. ARREARS / REMINDER / PDF</button>
             </div>
             <button class="btn-cyber-danger btn-sm" onclick="logKeluarAdmin()">CLOSE_NODE</button>
           </div>
 
-          <!-- TAB 1: PENDING APPROVAL -->
-          <div id="adminTabPending">
+          <!-- TAB 1: ADMIN DASHBOARD OVERVIEW -->
+          <div id="adminTabDashboard">
+            <div id="loaderDash" class="text-center py-4 d-none">
+              <div class="spinner-border text-warning"></div>
+              <div class="orbitron small mt-2 text-warning">LOADING EXECUTIVE DASHBOARD...</div>
+            </div>
+
+            <div id="dashContent">
+              <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                  <div class="summary-stat-card">
+                    <div class="orbitron small" style="color:var(--neon-cyan); font-size:0.68rem;">STAF BERDAFTAR</div>
+                    <div class="orbitron fs-3 fw-bold text-white mt-1" id="dashTotalStaf">-</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="summary-stat-card" style="border-color:var(--neon-yellow);">
+                    <div class="orbitron small text-warning" style="font-size:0.68rem;">PENDING APPROVAL</div>
+                    <div class="orbitron fs-3 fw-bold text-warning mt-1" id="dashPending">-</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="summary-stat-card" style="border-color:var(--neon-green);">
+                    <div class="orbitron small" style="color:var(--neon-green); font-size:0.68rem;">KUTIPAN DISAHKAN</div>
+                    <div class="orbitron fs-5 fw-bold mt-2" style="color:var(--neon-green);" id="dashApprovedRM">RM 0.00</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="summary-stat-card" style="border-color:var(--neon-red);">
+                    <div class="orbitron small" style="color:var(--neon-red); font-size:0.68rem;">TUNGGAKAN SEMASA</div>
+                    <div class="orbitron fs-5 fw-bold mt-2" style="color:var(--neon-red);" id="dashArrearsRM">RM 0.00</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 mb-3" style="background:rgba(0,0,0,0.45); border:1px solid var(--neon-cyan-dim);">
+                <div class="orbitron fw-bold mb-3" style="color:var(--neon-cyan); font-size:0.8rem;">PECAHAN STAF MENGIKUT GRED SEMASA</div>
+                <div class="row g-2 text-center" id="dashGradeGrid"></div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-end">
+                <button class="btn-cyber btn-sm" style="font-size:0.75rem;" onclick="muatArrearsSummary()">[ REFRESH DASHBOARD ]</button>
+                <button class="btn-cyber-warning" onclick="exportLaporanPDF()">🖨️ EXPORT PDF LAPORAN</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: PENDING APPROVAL -->
+          <div id="adminTabPending" class="d-none">
             <div id="adminTableArea"></div>
           </div>
 
-          <!-- TAB 2: ARREARS SUMMARY & REMINDER -->
+          <!-- TAB 3: ARREARS SUMMARY & REMINDER + PDF -->
           <div id="adminTabArrears" class="d-none">
+            <div class="p-3 mb-4" style="background:rgba(0,0,0,0.45); border:1px solid var(--neon-yellow);">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                  <label class="orbitron fw-bold mb-1" style="font-size:0.72rem; color:var(--neon-yellow) !important;">KIRA TUNGGAKAN SEHINGGA BULAN:</label>
+                  <input type="month" id="adminCutoffMonth" class="form-control cyber-input py-2">
+                </div>
+                <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end">
+                  <button class="btn-cyber btn-sm" style="font-size:0.75rem;" onclick="muatArrearsSummary()">🔍 SEMAK TUNGGAKAN</button>
+                  <button class="btn-cyber-warning" onclick="exportLaporanPDF()">🖨️ EXPORT PDF LAPORAN</button>
+                </div>
+              </div>
+            </div>
+
             <div id="loaderArrears" class="text-center py-4 d-none">
               <div class="spinner-border text-warning"></div>
               <div class="orbitron small mt-2 text-warning">SCANNING ALL STAFF ARREARS...</div>
@@ -421,13 +465,13 @@
             <div id="arrearsSummaryContent" class="d-none">
               <div class="row g-3 mb-4">
                 <div class="col-md-6">
-                  <div class="summary-stat-card">
-                    <div class="orbitron small text-warning">STAF BERTUNGGAKAN</div>
+                  <div class="summary-stat-card" style="border-color:var(--neon-yellow);">
+                    <div class="orbitron small text-warning">STAF BERTUNGGAKAN (<span id="lblCutoffBadge">-</span>)</div>
                     <div class="orbitron fs-2 fw-bold text-white mt-1" id="statJumlahStaf">0</div>
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <div class="summary-stat-card">
+                  <div class="summary-stat-card" style="border-color:var(--neon-red);">
                     <div class="orbitron small text-warning">JUMLAH TUNGGAKAN KESELURUHAN</div>
                     <div class="orbitron fs-2 fw-bold" style="color:var(--neon-red);" id="statJumlahRM">RM 0.00</div>
                   </div>
@@ -439,10 +483,7 @@
                   <input type="checkbox" id="chkSelectAllArrears" class="form-check-input" style="cursor:pointer;" onchange="toggleSemuaArrears(this)">
                   <label for="chkSelectAllArrears" class="orbitron small text-white mb-0" style="cursor:pointer;">PILIH SEMUA (<span id="bilDipilih">0</span> DIPILIH)</label>
                 </div>
-                <div class="d-flex gap-2">
-                  <button class="btn-cyber btn-sm" style="font-size:0.75rem;" onclick="muatArrearsSummary()">[ REFRESH ]</button>
-                  <button class="btn-cyber-success btn-sm" style="font-size:0.75rem;" id="btnHantarReminder" onclick="hantarReminderTerpilih()">✉ SEND REMINDER TO SELECTED</button>
-                </div>
+                <button class="btn-cyber-success btn-sm" style="font-size:0.75rem;" id="btnHantarReminder" onclick="hantarReminderTerpilih()">✉ SEND REMINDER TO SELECTED</button>
               </div>
 
               <div id="arrearsTableArea"></div>
@@ -532,9 +573,8 @@
   // =====================================
   // JAMBATAN API GITHUB -> GOOGLE APPS SCRIPT
   // =====================================
-  // GANTIKAN DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT BKS ANDA
   var GAS_API_URL = "https://script.google.com/macros/s/AKfycbyLvHbOIgEJwK_NeavqYWvkoRApmRSxejgpfFCelaDTmyv_QOsCuL-5_RwSvd4qosHI3g/exec";
-  var VERSI_UI_GITHUB = ""; // Pilihan: cth "GH-1"
+  var VERSI_UI_GITHUB = "";
 
   if (typeof google === 'undefined' || !google.script || !google.script.run) {
     (function() {
@@ -584,7 +624,7 @@
   var namaPegawaiSemasa = "";
   var userGambarSemasa = "";
   var currentPin = "";
-  var senaraiArrearsGlobal = [];
+  var dataRingkasanAdmin = null;
 
   window.addEventListener('load', function() {
     var tm = document.getElementById('tahunMulaSelect');
@@ -594,6 +634,12 @@
       var o2 = document.createElement('option'); o2.value = y; o2.text = y; tt.add(o2);
     }
 
+    // Set default cutoff month ke bulan semasa
+    var now = new Date();
+    var ymNow = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
+    var cutoffInput = document.getElementById('adminCutoffMonth');
+    if (cutoffInput) cutoffInput.value = ymNow;
+
     // Muat Versi Sistem
     google.script.run.withSuccessHandler(function(info) {
       if (!info) return;
@@ -602,7 +648,7 @@
       document.querySelectorAll('.versi-sistem-badge').forEach(function(el) { el.innerText = teks; });
     }).dapatkanVersiSistem();
 
-    // Tracker Dashboard (Dikekalkan 100%)
+    // Tracker Dashboard
     const NAMA_APPS_INI = "Sistem Caruman Elaun Keraian Pegawai Farmasi - BKS HPUSM";
     google.script.run.rekodDanPingDashboard(NAMA_APPS_INI, true);
     setInterval(function() {
@@ -647,7 +693,7 @@
   }
 
   // ======================================
-  // LOGIK AUTO-JANA TARIKH 4-4-3 (FORWARD & BACKDATE)
+  // LOGIK AUTO-KIRA 4-4-3 + KUNCI (FREEZE) GRED UNJURAN
   // ======================================
   function tambahTahunYM(ymStr, tahunDelta) {
     if (!ymStr || ymStr.indexOf('-') === -1) return "";
@@ -657,19 +703,50 @@
     return y + "-" + m;
   }
 
+  function setKunciTarikhGred(gredVal) {
+    var g = parseInt(gredVal, 10) || 0;
+    var fields = [
+      { id: 'tarikhUF10', lbl: 'lblUF10', baseTxt: 'UF10 (RM 8)', minG: 8 },
+      { id: 'tarikhUF12', lbl: 'lblUF12', baseTxt: 'UF12 (RM 11) [+4 THN]', minG: 11 },
+      { id: 'tarikhUF13', lbl: 'lblUF13', baseTxt: 'UF13 (RM 12) [+4 THN]', minG: 12 },
+      { id: 'tarikhUF14', lbl: 'lblUF14', baseTxt: 'UF14 (RM 16) [+3 THN]', minG: 16 }
+    ];
+
+    fields.forEach(function(f) {
+      var inp = document.getElementById(f.id);
+      var lbl = document.getElementById(f.lbl);
+      var isFrozen = g < f.minG;
+      if (inp) {
+        inp.readOnly = isFrozen;
+        inp.disabled = isFrozen;
+        inp.classList.toggle('frozen-field', isFrozen);
+      }
+      if (lbl) {
+        lbl.innerText = isFrozen ? ('🔒 ' + f.baseTxt + ' (JANGKAAN)') : f.baseTxt;
+      }
+    });
+  }
+
   function onTukarGredSemasa() {
     var val = document.getElementById('paparGred').value;
     document.getElementById('kotakTarikhGred').style.display = (val === "0") ? "none" : "block";
+    setKunciTarikhGred(val);
   }
 
-  function autoJanaTarikh443() {
+  function autoKiraDariAnchor(gredDiubah) {
+    var gredSemasa = document.getElementById('paparGred').value;
+    // Hanya auto-jana apabila pengguna mengisi kotak gred semasa mereka
+    if (gredDiubah !== gredSemasa) return;
+    autoJanaTarikh443(false);
+  }
+
+  function autoJanaTarikh443(tunjukAmaran) {
     var gredSemasa = document.getElementById('paparGred').value;
     var u10 = document.getElementById('tarikhUF10').value;
     var u12 = document.getElementById('tarikhUF12').value;
     var u13 = document.getElementById('tarikhUF13').value;
     var u14 = document.getElementById('tarikhUF14').value;
 
-    // Utamakan tarikh gred semasa yang diisi sebagai rujukan (anchor)
     var baseUF10 = "";
     if (gredSemasa === "16" && u14) baseUF10 = tambahTahunYM(u14, -11);
     else if (gredSemasa === "12" && u13) baseUF10 = tambahTahunYM(u13, -8);
@@ -681,7 +758,7 @@
     else if (u14) baseUF10 = tambahTahunYM(u14, -11);
 
     if (!baseUF10) {
-      alert("[ SYS_INFO ] Sila isi sekurang-kurangnya SATU bulan/tahun kenaikan gred terlebih dahulu (cth: tarikh gred semasa anda), kemudian klik AUTO-JANA 4-4-3.");
+      if (tunjukAmaran) alert("[ SYS_INFO ] Sila isi bulan/tahun kenaikan bagi gred semasa anda terlebih dahulu.");
       return;
     }
 
@@ -689,6 +766,7 @@
     document.getElementById('tarikhUF12').value = tambahTahunYM(baseUF10, 4);
     document.getElementById('tarikhUF13').value = tambahTahunYM(baseUF10, 8);
     document.getElementById('tarikhUF14').value = tambahTahunYM(baseUF10, 11);
+    setKunciTarikhGred(gredSemasa);
   }
 
   function semakProfil() {
@@ -912,7 +990,7 @@
   }
 
   // ======================================
-  // FUNGSI ADMIN CORE NODE (2 TAB)
+  // FUNGSI ADMIN CORE NODE (3 TAB: DASHBOARD, PENDING, ARREARS/PDF)
   // ======================================
   function bukaAdminPanel() {
     document.getElementById('loginArea').style.display = 'none';
@@ -934,21 +1012,22 @@
         currentPin = pin;
         document.getElementById('adminLogin').style.display = 'none';
         document.getElementById('adminDashboard').classList.remove('d-none');
-        tukarTabAdmin('pending');
+        document.getElementById('badgePendingCount').innerText = (res.data || []).length;
         paparAdminTable(res.data);
+        tukarTabAdmin('dashboard');
+        muatArrearsSummary();
       } else { alert("[ SYS_ERROR ] " + res.mesej); }
     }).adminGetPending(pin);
   }
 
   function tukarTabAdmin(tab) {
+    document.getElementById('adminTabDashboard').classList.toggle('d-none', tab !== 'dashboard');
     document.getElementById('adminTabPending').classList.toggle('d-none', tab !== 'pending');
     document.getElementById('adminTabArrears').classList.toggle('d-none', tab !== 'arrears');
+
+    document.getElementById('tabBtnDash').classList.toggle('active-tab', tab === 'dashboard');
     document.getElementById('tabBtnPending').classList.toggle('active-tab', tab === 'pending');
     document.getElementById('tabBtnArrears').classList.toggle('active-tab', tab === 'arrears');
-
-    if (tab === 'arrears') {
-      muatArrearsSummary();
-    }
   }
 
   function paparAdminTable(senarai) {
@@ -1029,34 +1108,56 @@
   }
 
   // ======================================
-  // TAB 2: ARREARS SUMMARY & REMINDER
+  // DASHBOARD & ARREARS SUMMARY + CUSTOM CUTOFF
   // ======================================
   function muatArrearsSummary() {
+    var cutoffYM = document.getElementById('adminCutoffMonth').value;
+    document.getElementById('loaderDash').classList.remove('d-none');
     document.getElementById('loaderArrears').classList.remove('d-none');
     document.getElementById('arrearsSummaryContent').classList.add('d-none');
 
     google.script.run.withSuccessHandler(function(res) {
+      document.getElementById('loaderDash').classList.add('d-none');
       document.getElementById('loaderArrears').classList.add('d-none');
       if (res.status !== "OK") {
         alert("[ SYS_ERROR ] " + res.mesej);
         return;
       }
 
-      senaraiArrearsGlobal = res.senarai || [];
-      document.getElementById('statJumlahStaf').innerText = res.jumlahStaf + " ORANG";
+      dataRingkasanAdmin = res;
+
+      // Isi Tab 1: Dashboard
+      document.getElementById('dashTotalStaf').innerText = res.jumlahStafBerdaftar;
+      document.getElementById('dashPending').innerText = res.bilPending;
+      document.getElementById('badgePendingCount').innerText = res.bilPending;
+      document.getElementById('dashApprovedRM').innerText = "RM " + res.jumlahKutipanApproved;
+      document.getElementById('dashArrearsRM').innerText = "RM " + res.jumlahKeseluruhanRM;
+
+      var gGrid = document.getElementById('dashGradeGrid');
+      var gObj = res.pecahanGred || {};
+      gGrid.innerHTML = ['UF9', 'UF10', 'UF12', 'UF13', 'UF14'].map(function(g) {
+        return '<div class="col"><div class="p-2" style="background:rgba(0,242,254,0.06); border:1px solid var(--neon-cyan-dim);">' +
+               '<div class="orbitron small" style="color:var(--neon-cyan); font-size:0.7rem;">' + g + '</div>' +
+               '<div class="orbitron fs-5 fw-bold text-white">' + (gObj[g] || 0) + '</div>' +
+               '</div></div>';
+      }).join('');
+
+      // Isi Tab 3: Arrears & Reminder
+      document.getElementById('lblCutoffBadge').innerText = res.cutoffLabel || "SEMASA";
+      document.getElementById('statJumlahStaf').innerText = res.jumlahStafTunggak + " ORANG";
       document.getElementById('statJumlahRM').innerText = "RM " + res.jumlahKeseluruhanRM;
       document.getElementById('chkSelectAllArrears').checked = false;
       document.getElementById('arrearsSummaryContent').classList.remove('d-none');
 
-      paparJadualArrears(senaraiArrearsGlobal);
+      paparJadualArrears(res.senarai || []);
       kemaskiniBilDipilih();
-    }).adminGetArrearsSummary(currentPin);
+    }).adminGetArrearsSummary(currentPin, cutoffYM);
   }
 
   function paparJadualArrears(senarai) {
     var area = document.getElementById('arrearsTableArea');
     if (!senarai || senarai.length === 0) {
-      area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-green); color:var(--neon-green);'>TIADA STAF BERTUNGGAKAN. SEMUA REKOD TERKINI!</div>";
+      area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-green); color:var(--neon-green);'>TIADA STAF BERTUNGGAKAN BAGI TEMPOH INI!</div>";
       return;
     }
 
@@ -1106,10 +1207,11 @@
   }
 
   function hantarReminderTerpilih() {
+    if (!dataRingkasanAdmin || !dataRingkasanAdmin.senarai) return;
     var dipilih = [];
     document.querySelectorAll('.chk-arrears-item:checked').forEach(function(cb) {
       var idx = parseInt(cb.getAttribute('data-idx'), 10);
-      if (senaraiArrearsGlobal[idx]) dipilih.push(senaraiArrearsGlobal[idx]);
+      if (dataRingkasanAdmin.senarai[idx]) dipilih.push(dataRingkasanAdmin.senarai[idx]);
     });
 
     if (dipilih.length === 0) {
@@ -1117,7 +1219,8 @@
       return;
     }
 
-    if (!confirm("SAHKAN PENGHANTARAN E-MEL PERINGATAN?\n\nJumlah penerima: " + dipilih.length + " staf.\nE-mel peringatan berserta pecahan tunggakan akan dihantar terus ke peti masuk masing-masing.")) {
+    var cutoffLbl = dataRingkasanAdmin.cutoffLabel || "Bulan Semasa";
+    if (!confirm("SAHKAN PENGHANTARAN E-MEL PERINGATAN?\n\nTempoh kiraan: Sehingga " + cutoffLbl + "\nJumlah penerima: " + dipilih.length + " staf.")) {
       return;
     }
 
@@ -1129,7 +1232,103 @@
       btn.disabled = false;
       btn.innerText = "✉ SEND REMINDER TO SELECTED";
       alert("[ SYS_MSG ] " + res.mesej);
-    }).adminSendReminders(currentPin, dipilih);
+    }).adminSendReminders(currentPin, dipilih, cutoffLbl);
+  }
+
+  // ======================================
+  // EKSPORT LAPORAN PDF PROFESIONAL (UNTUK PELAPORAN BOS)
+  // ======================================
+  function exportLaporanPDF() {
+    if (!dataRingkasanAdmin) {
+      alert("Data laporan belum dimuatkan. Sila tunggu sebentar.");
+      return;
+    }
+
+    var d = dataRingkasanAdmin;
+    var tarikhJana = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: 'long', year: 'numeric' });
+    var rowsHtml = "";
+
+    if (!d.senarai || d.senarai.length === 0) {
+      rowsHtml = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#15803d; font-weight:bold;">Tiada tunggakan direkodkan bagi tempoh sehingga ' + d.cutoffLabel + '.</td></tr>';
+    } else {
+      d.senarai.forEach(function(u, idx) {
+        var pec = (u.pecahan || []).map(function(p) {
+          var t = (p.mula === p.tamat) ? p.mula : (p.mula + " – " + p.tamat);
+          return t + " (" + p.bilBulan + " bln × RM" + p.kadar + ")";
+        }).join("<br>");
+
+        rowsHtml += '<tr>' +
+          '<td style="text-align:center;">' + (idx + 1) + '</td>' +
+          '<td><b>' + u.nama + '</b><br><span style="font-size:10px; color:#475569;">' + u.noStaf + '</span></td>' +
+          '<td style="text-align:center;">' + u.gredLabel + '</td>' +
+          '<td style="font-size:10.5px;">' + pec + '</td>' +
+          '<td style="text-align:center;">' + u.bulanTunggak + '</td>' +
+          '<td style="text-align:right; font-weight:bold; color:#b91c1c;">RM ' + u.totalTunggak + '</td>' +
+        '</tr>';
+      });
+    }
+
+    var htmlPDF = '<!DOCTYPE html><html lang="ms"><head><title>Laporan Caruman BKS HPUSM</title><style>' +
+      '@page { size: A4 portrait; margin: 14mm; }' +
+      'body { font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0; padding: 0; background: #fff; font-size: 12px; }' +
+      '.no-print { background: #1e293b; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }' +
+      '.btn-cetak { background: #10b981; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }' +
+      '@media print { .no-print { display: none !important; } }' +
+      '.report-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 16px; }' +
+      '.report-header img.l1 { height: 52px; } .report-header img.l2 { height: 64px; }' +
+      '.header-center { text-align: center; flex: 1; padding: 0 12px; }' +
+      '.header-center h1 { font-size: 15px; margin: 0; color: #1e3a8a; letter-spacing: 0.4px; text-transform: uppercase; }' +
+      '.header-center h2 { font-size: 12.5px; margin: 3px 0 0 0; color: #0f172a; font-weight: 700; }' +
+      '.header-center p { font-size: 11px; margin: 4px 0 0 0; color: #475569; }' +
+      '.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }' +
+      '.kpi-box { border: 1px solid #cbd5e1; border-top: 3px solid #1e3a8a; border-radius: 6px; padding: 10px; text-align: center; background: #f8fafc; }' +
+      '.kpi-label { font-size: 9.5px; color: #475569; font-weight: 700; text-transform: uppercase; }' +
+      '.kpi-val { font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 4px; }' +
+      'table { width: 100%; border-collapse: collapse; margin-top: 8px; }' +
+      'th { background: #1e3a8a; color: #ffffff; padding: 8px 7px; font-size: 10.5px; text-transform: uppercase; border: 1px solid #1e3a8a; }' +
+      'td { padding: 7px; border: 1px solid #cbd5e1; vertical-align: top; font-size: 11px; }' +
+      'tr:nth-child(even) td { background: #f8fafc; }' +
+      '.sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; page-break-inside: avoid; }' +
+      '.sign-box { border-top: 1px solid #334155; padding-top: 8px; font-size: 11px; }' +
+      '</style></head><body>' +
+      '<div class="no-print">' +
+        '<span><b>Pratonton Laporan PDF</b> — Pilih "Save as PDF" pada tetingkap cetakan.</span>' +
+        '<button class="btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>' +
+      '</div>' +
+      '<div class="report-header">' +
+        '<img class="l1" src="https://i.postimg.cc/NMvL3fYM/USM-APEX-Ver-R-a60e5bef.webp">' +
+        '<div class="header-center">' +
+          '<h1>LAPORAN STATUS CARUMAN ELAUN KERAIAN BKS</h1>' +
+          '<h2>JABATAN FARMASI, HOSPITAL PAKAR UNIVERSITI SAINS MALAYSIA</h2>' +
+          '<p>Tempoh Semakan: <b>Sehingga ' + d.cutoffLabel + '</b> &nbsp;|&nbsp; Tarikh Dijana: <b>' + tarikhJana + '</b></p>' +
+        '</div>' +
+        '<img class="l2" src="https://i.postimg.cc/sDpybydB/1111.png">' +
+      '</div>' +
+      '<div class="kpi-grid">' +
+        '<div class="kpi-box"><div class="kpi-label">Staf Berdaftar</div><div class="kpi-val">' + d.jumlahStafBerdaftar + ' Orang</div></div>' +
+        '<div class="kpi-box" style="border-top-color:#10b981;"><div class="kpi-label">Kutipan Disahkan</div><div class="kpi-val" style="color:#15803d;">RM ' + d.jumlahKutipanApproved + '</div></div>' +
+        '<div class="kpi-box" style="border-top-color:#f59e0b;"><div class="kpi-label">Staf Bertunggakan</div><div class="kpi-val" style="color:#b45309;">' + d.jumlahStafTunggak + ' Orang</div></div>' +
+        '<div class="kpi-box" style="border-top-color:#dc2626;"><div class="kpi-label">Jumlah Tunggakan</div><div class="kpi-val" style="color:#b91c1c;">RM ' + d.jumlahKeseluruhanRM + '</div></div>' +
+      '</div>' +
+      '<h3 style="margin:0 0 6px 0; font-size:12.5px; color:#1e3a8a;">SENARAI TERPERINCI TUNGGAKAN CARUMAN (SEHINGGA ' + d.cutoffLabel.toUpperCase() + ')</h3>' +
+      '<table><thead><tr>' +
+        '<th style="width:35px;">Bil</th>' +
+        '<th>Nama Pegawai / No. Staf</th>' +
+        '<th style="width:55px;">Gred</th>' +
+        '<th>Pecahan Tempoh Tunggakan</th>' +
+        '<th style="width:55px;">Bulan</th>' +
+        '<th style="width:95px; text-align:right;">Jumlah (RM)</th>' +
+      '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="sign-grid">' +
+        '<div class="sign-box"><b>Disediakan Oleh:</b><br><br><br>Bendahari BKS<br>Jabatan Farmasi, Hospital Pakar USM</div>' +
+        '<div class="sign-box"><b>Disemak / Disahkan Oleh:</b><br><br><br>Pengerusi BKS / Ketua Jabatan<br>Jabatan Farmasi, Hospital Pakar USM</div>' +
+      '</div>' +
+      '</body></html>';
+
+    var win = window.open('', '_blank', 'width=950,height=720');
+    win.document.open();
+    win.document.write(htmlPDF);
+    win.document.close();
   }
 
   function logKeluarAdmin() {
