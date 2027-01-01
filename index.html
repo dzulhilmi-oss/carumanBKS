@@ -198,9 +198,9 @@
 
     label.orbitron { color: var(--neon-cyan) !important; font-size: 0.82rem; }
 
-    .versi-badge-footer { text-align: center; padding: 12px 15px 18px 15px; font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid rgba(0, 242, 254, 0.12); }
+    .versi-badge-footer { text-align: center; padding: 14px 15px 18px 15px; border-top: 1px solid rgba(0, 242, 254, 0.12); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .dev-footer { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; font-weight: 700; color: #94a3b8; letter-spacing: 1px; }
     .versi-pill { display: inline-block; background: rgba(0, 242, 254, 0.08); border: 1px solid var(--neon-cyan-dim); padding: 4px 12px; border-radius: 999px; color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 0.8px; }
-
     .dashboard-panel, #profilArea, #adminArea { display: none; }
     .animate-glitch-in { animation: glitch-in 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
     @keyframes glitch-in { 0% { opacity: 0; transform: scale3d(1.05, 1.05, 1.05); } 100% { opacity: 1; transform: scale3d(1, 1, 1); } }
@@ -495,8 +495,9 @@
 
   </div>
 
-  <!-- LENCANA VERSI SISTEM -->
+  <!-- FOOTER & LENCANA VERSI SISTEM (MUNCUL DI SETIAP PAGE) -->
   <div class="versi-badge-footer">
+    <div class="dev-footer">DEVELOPED BY DZULHILMI.KAMARULZAMAN (RPh 14461)</div>
     <span class="versi-pill versi-sistem-badge">🔄 Menyemak versi...</span>
   </div>
 </div>
