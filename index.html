@@ -331,11 +331,6 @@
                 </div>
               </div>
             </div>
-
-            <button class="btn-cyber w-100 mt-3 fw-bold" onclick="simpanGredBaru()" type="button" id="btnUpdateGred" style="font-size:0.85rem;">SAHKAN & SIMPAN GRED</button>
-
-            <button class="btn-cyber w-100 mt-3 fw-bold" onclick="simpanGredBaru()" type="button" id="btnUpdateGred" style="font-size:0.85rem;">SAHKAN & SIMPAN GRED (OVERRIDE_DATA)</button>
-            <div class="small orbitron mt-2 d-none text-center fw-bold" style="color: var(--neon-green);" id="notiGred">DATABASE_OVERWRITE_SUCCESS.</div>
           </div>
 
           <div class="d-flex gap-3 mt-4">
@@ -618,7 +613,8 @@
       };
     })();
   }
-var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
+
+  var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
   var stafSemasa = ""; 
   var namaPegawaiSemasa = "";
   var userGambarSemasa = "";
@@ -706,8 +702,6 @@ var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
     setKunciTarikhGred(val);
   }
 
-
-
   function semakProfil() {
     var no = document.getElementById('loginNoStaf').value;
     if(!no) { alert("[ SYS_ERROR ] Sila masukkan USER_ID!"); return; }
@@ -754,8 +748,9 @@ var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
           uf13: document.getElementById('tarikhUF13').value,
           uf14: document.getElementById('tarikhUF14').value
         };
-      } else { alert("[ SYS_ERROR ] " + res.mesej); }
-      } else { alert("[ SYS_ERROR ] " + res.mesej); }
+      } else {
+        alert("[ SYS_ERROR ] " + res.mesej);
+      }
     }).semakMaklumatStaf(no);
   }
 
@@ -785,8 +780,6 @@ var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
 
   function autoKiraDariAnchor(gredDiubah) {
     var gredSemasa = document.getElementById('paparGred').value;
-    // Hanya auto-kira jika pengguna mengubah kotak GRED SEMASA mereka.
-    // Jika pengguna edit gred terdahulu (cth: ubah UF10 ke Dis 2021), biarkan kekal tanpa ganggu UF12.
     if (gredDiubah !== gredSemasa) return;
     autoJanaTarikh443(false);
 
@@ -845,13 +838,11 @@ var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
       tarikhSemasa.uf14 !== profilAsal.uf14
     );
 
-    // Jika tiada perubahan, terus masuk dashboard (pantas & tiada spam e-mel)
     if (!adaPerubahan) {
       masukDashboard();
       return;
     }
 
-    // Jika ada perubahan, simpan dahulu kemudian terus masuk dashboard
     var emelStaff = document.getElementById('autoEmail').value;
     var namaStaff = document.getElementById('paparNama').innerText;
     var btn = document.getElementById('btnTeruskan');
