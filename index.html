@@ -340,7 +340,7 @@
 
           <div class="d-flex gap-3 mt-4">
             <button class="btn-cyber-danger flex-grow-1 text-nowrap" onclick="kembaliKeLogin()">[ BACK ]</button>
-            <button class="btn-cyber flex-grow-2 w-100 fw-bold" onclick="masukDashboard()">PROCEED</button>
+            <button class="btn-cyber flex-grow-2 w-100 fw-bold" id="btnTeruskan" onclick="sahkanDanTeruskan()">SAHKAN & TERUSKAN</button>
           </div>
         </div>
       </div>
@@ -618,7 +618,7 @@
       };
     })();
   }
-
+var profilAsal = { gred: "", uf10: "", uf12: "", uf13: "", uf14: "" };
   var stafSemasa = ""; 
   var namaPegawaiSemasa = "";
   var userGambarSemasa = "";
@@ -706,6 +706,8 @@
     setKunciTarikhGred(val);
   }
 
+
+
   function semakProfil() {
     var no = document.getElementById('loginNoStaf').value;
     if(!no) { alert("[ SYS_ERROR ] Sila masukkan USER_ID!"); return; }
@@ -744,6 +746,15 @@
         document.getElementById('tarikhUF13').value = res.tarikhUF13 || "";
         document.getElementById('tarikhUF14').value = res.tarikhUF14 || "";
         onTukarGredSemasa();
+
+        profilAsal = {
+          gred: document.getElementById('paparGred').value,
+          uf10: document.getElementById('tarikhUF10').value,
+          uf12: document.getElementById('tarikhUF12').value,
+          uf13: document.getElementById('tarikhUF13').value,
+          uf14: document.getElementById('tarikhUF14').value
+        };
+      } else { alert("[ SYS_ERROR ] " + res.mesej); }
       } else { alert("[ SYS_ERROR ] " + res.mesej); }
     }).semakMaklumatStaf(no);
   }
@@ -811,17 +822,13 @@
     setKunciTarikhGred(gredSemasa);
   }
 
-  function simpanGredBaru() {
+  function sahkanDanTeruskan() {
     var gredBaru = document.getElementById('paparGred').value;
-    var emelStaff = document.getElementById('autoEmail').value;
-    var namaStaff = document.getElementById('paparNama').innerText;
-
-    // Auto-lengkapkan mana-mana kotak tarikh yang masih kosong tanpa menimpa edit manual pengguna
     if (gredBaru !== "0") {
       autoJanaTarikh443(true);
     }
 
-    var tarikhObj = (gredBaru === "0")
+    var tarikhSemasa = (gredBaru === "0")
       ? { uf10: "", uf12: "", uf13: "", uf14: "" }
       : {
           uf10: document.getElementById('tarikhUF10').value,
@@ -830,16 +837,43 @@
           uf14: document.getElementById('tarikhUF14').value
         };
 
-    var btn = document.getElementById('btnUpdateGred');
-    btn.innerHTML = "SAVING..."; btn.disabled = true;
+    var adaPerubahan = (
+      gredBaru !== profilAsal.gred ||
+      tarikhSemasa.uf10 !== profilAsal.uf10 ||
+      tarikhSemasa.uf12 !== profilAsal.uf12 ||
+      tarikhSemasa.uf13 !== profilAsal.uf13 ||
+      tarikhSemasa.uf14 !== profilAsal.uf14
+    );
+
+    // Jika tiada perubahan, terus masuk dashboard (pantas & tiada spam e-mel)
+    if (!adaPerubahan) {
+      masukDashboard();
+      return;
+    }
+
+    // Jika ada perubahan, simpan dahulu kemudian terus masuk dashboard
+    var emelStaff = document.getElementById('autoEmail').value;
+    var namaStaff = document.getElementById('paparNama').innerText;
+    var btn = document.getElementById('btnTeruskan');
+    btn.innerHTML = "MENYIMPAN...";
+    btn.disabled = true;
+
     google.script.run.withSuccessHandler(function(res) {
-      btn.innerHTML = "SAHKAN & SIMPAN GRED"; btn.disabled = false;
-      if(res.status === "OK") {
-        document.getElementById('notiGred').classList.remove('d-none');
-        setTimeout(function() { document.getElementById('notiGred').classList.add('d-none'); }, 4000);
-        alert("[ SYS_MSG ] Rekod gred & tarikh kenaikan berjaya disimpan. E-mel notifikasi telah dihantar.");
-      } else { alert("[ SYS_ERROR ] " + res.mesej); }
-    }).kemaskiniGredStaf(stafSemasa, gredBaru, emelStaff, namaStaff, tarikhObj);
+      btn.innerHTML = "SAHKAN & TERUSKAN";
+      btn.disabled = false;
+      if (res.status === "OK") {
+        profilAsal = {
+          gred: gredBaru,
+          uf10: tarikhSemasa.uf10,
+          uf12: tarikhSemasa.uf12,
+          uf13: tarikhSemasa.uf13,
+          uf14: tarikhSemasa.uf14
+        };
+        masukDashboard();
+      } else {
+        alert("[ SYS_ERROR ] " + res.mesej);
+      }
+    }).kemaskiniGredStaf(stafSemasa, gredBaru, emelStaff, namaStaff, tarikhSemasa);
   }
 
   function masukDashboard() {
