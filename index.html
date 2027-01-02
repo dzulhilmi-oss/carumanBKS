@@ -527,7 +527,7 @@
           <div class="row g-4">
             <div class="col-md-6">
               <label class="orbitron fw-bold mb-2">START (MONTH)</label>
-              <select name="bulanMula" class="form-select cyber-input fw-bold" required>
+              <select name="bulanMula" class="form-select cyber-input fw-bold" onchange="autoCadangTempohBayaran()" required>
                 <option value="Januari">JANUARY</option><option value="Februari">FEBRUARY</option><option value="Mac">MARCH</option>
                 <option value="April">APRIL</option><option value="Mei">MAY</option><option value="Jun">JUNE</option>
                 <option value="Julai">JULY</option><option value="Ogos">AUGUST</option><option value="September">SEPTEMBER</option>
@@ -536,7 +536,7 @@
             </div>
             <div class="col-md-6">
               <label class="orbitron fw-bold mb-2">START (YEAR)</label>
-              <select id="tahunMulaSelect" name="tahunMula" class="form-select cyber-input fw-bold" required></select>
+              <select id="tahunMulaSelect" name="tahunMula" class="form-select cyber-input fw-bold" onchange="autoCadangTempohBayaran()" required></select>
             </div>
             <div class="col-md-6">
               <label class="orbitron fw-bold mb-2">END (MONTH)</label>
@@ -553,12 +553,13 @@
             </div>
             <div class="col-md-6">
               <label class="orbitron fw-bold mb-2">AMOUNT (RM)</label>
-              <input type="number" name="jumlahBayan" step="0.01" class="form-control cyber-input orbitron fs-5 fw-bold" placeholder="0.00" required>
+              <input type="number" name="jumlahBayan" step="0.01" class="form-control cyber-input orbitron fs-5 fw-bold" placeholder="0.00" oninput="autoCadangTempohBayaran()" required>
             </div>
             <div class="col-md-6">
               <label class="orbitron fw-bold mb-2">RECEIPT_DATE</label>
               <input type="date" name="tarikhTransaksi" class="form-control cyber-input orbitron fw-bold" required>
             </div>
+            <div class="col-12 d-none" id="kotakCadanganBayaran"></div>
             <div class="col-12">
               <label class="orbitron fw-bold mb-2">RECEIPT_FILE (IMG/PDF)</label>
               <input type="file" name="resitFile" class="form-control cyber-input fw-bold" accept="image/*,application/pdf" required>
@@ -694,6 +695,8 @@
   var currentPin = "";
   var dataRingkasanAdmin = null;
   var senaraiPendingGlobal = [];
+  var profilBayarSemasa = { mulaYM: "", gredKadar: 0, tarikhGred: {} };
+  var SENARAI_BULAN_MS = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 
   window.addEventListener('load', function() {
     var tm = document.getElementById('tahunMulaSelect');
@@ -998,6 +1001,12 @@
       }
       
       paparJadualTransaksi(res.sejarah);
+      profilBayarSemasa = {
+        mulaYM: res.mulaCadanganYM || "",
+        gredKadar: parseFloat(res.kadarBulanan) || 0,
+        tarikhGred: res.tarikhGred || {}
+      };
+      setBulanMulaAutomatik();
     }).logInPengguna(stafSemasa);
   }
 
@@ -1156,7 +1165,23 @@
       
       var htmlDetail = '<div class="fw-bold mb-1" style="color:var(--neon-cyan);">' + r.nama + ' [' + r.noStaf + ']</div>';
       htmlDetail += '<div class="small text-white" style="min-width: 200px;"><span class="badge bg-warning text-dark me-1">BARU</span> ' + teksKeterangan + '</div>';
-      
+      if (r.audit) {
+        var a = r.audit;
+        var warnaBorder = a.statusAudit === 'TEPAT' ? 'var(--neon-green)' : (a.statusAudit === 'KURANG' ? 'var(--neon-red)' : 'var(--neon-yellow)');
+        var labelBeza = a.statusAudit === 'TEPAT'
+          ? '✓ TEPAT (RM ' + a.sepatutnya + ')'
+          : (a.statusAudit === 'KURANG'
+              ? '⚠ KURANG RM ' + Math.abs(a.beza).toFixed(2) + ' (Sepatutnya RM ' + a.sepatutnya + ')'
+              : 'ℹ LEBIH RM ' + Math.abs(a.beza).toFixed(2) + ' (Sepatutnya RM ' + a.sepatutnya + ')');
+
+        htmlDetail += '<div class="mt-2 p-2" style="background:rgba(0,0,0,0.45); border-left:3px solid ' + warnaBorder + '; font-size:0.78rem;">';
+        htmlDetail += '<div class="orbitron fw-bold mb-1" style="color:' + warnaBorder + '; font-size:0.72rem;">AUTO-AUDIT [' + a.gredSemasa + ' • ' + a.bilBulan + ' BLN]: ' + labelBeza + '</div>';
+        (a.pecahan || []).forEach(function(p) {
+          var t = (p.mula === p.tamat) ? p.mula : (p.mula + ' – ' + p.tamat);
+          htmlDetail += '<div class="text-light">• ' + t + ' (' + p.bilBulan + ' bln × RM' + p.kadar + ' [' + p.gred + ']) = <b>RM ' + Number(p.subtotal).toFixed(2) + '</b></div>';
+        });
+        htmlDetail += '</div>';
+      }
       if(urlResit) {
         var idMatch = urlResit.match(/[-\w]{25,}/);
         if (idMatch) {
@@ -1552,6 +1577,102 @@
 
     var win = window.open('', '_blank', 'width=950,height=720');
     win.document.open(); win.document.write(htmlPDF); win.document.close();
+  }
+
+  function setBulanMulaAutomatik() {
+    var form = document.getElementById('paymentForm');
+    if (!form || !profilBayarSemasa.mulaYM) return;
+    var p = profilBayarSemasa.mulaYM.split('-');
+    if (p.length !== 2) return;
+    var thn = parseInt(p[0], 10);
+    var blnIdx = parseInt(p[1], 10) - 1;
+    if (SENARAI_BULAN_MS[blnIdx]) {
+      form.bulanMula.value = SENARAI_BULAN_MS[blnIdx];
+      form.tahunMula.value = thn;
+      form.bulanTamat.value = SENARAI_BULAN_MS[blnIdx];
+      form.tahunTamat.value = thn;
+    }
+    var kotak = document.getElementById('kotakCadanganBayaran');
+    if (kotak) { kotak.classList.add('d-none'); kotak.innerHTML = ""; }
+  }
+
+  function autoCadangTempohBayaran() {
+    var form = document.getElementById('paymentForm');
+    var kotak = document.getElementById('kotakCadanganBayaran');
+    if (!form || !kotak) return;
+
+    var amaun = parseFloat(form.jumlahBayan.value);
+    var maxKadar = profilBayarSemasa.gredKadar || 0;
+    if (isNaN(amaun) || amaun <= 0 || maxKadar <= 0) {
+      kotak.classList.add('d-none');
+      return;
+    }
+
+    var blnMulaIdx = SENARAI_BULAN_MS.indexOf(form.bulanMula.value);
+    var thnMula = parseInt(form.tahunMula.value, 10);
+    if (blnMulaIdx === -1 || isNaN(thnMula)) return;
+
+    function parseYM(s) {
+      if (!s || s.indexOf('-') === -1) return null;
+      var x = s.split('-');
+      return new Date(parseInt(x[0], 10), parseInt(x[1], 10) - 1, 1);
+    }
+
+    var tg = profilBayarSemasa.tarikhGred || {};
+    var d10 = parseYM(tg.uf10), d12 = parseYM(tg.uf12), d13 = parseYM(tg.uf13), d14 = parseYM(tg.uf14);
+    var adaTkh = !!(d10 || d12 || d13 || d14);
+
+    var cur = new Date(thnMula, blnMulaIdx, 1);
+    var gunaRM = 0, bilBulan = 0, tarikhAkhir = null, guard = 0;
+
+    while (guard < 120) {
+      guard++;
+      var kadarBln = maxKadar;
+      if (adaTkh) {
+        if (maxKadar >= 16 && d14 && cur >= d14) kadarBln = 16;
+        else if (maxKadar >= 12 && d13 && cur >= d13) kadarBln = 12;
+        else if (maxKadar >= 11 && d12 && cur >= d12) kadarBln = 11;
+        else if (maxKadar >= 8 && d10 && cur >= d10) kadarBln = 8;
+        else kadarBln = 0;
+      }
+
+      if (kadarBln > 0) {
+        if (gunaRM + kadarBln > amaun + 0.001) break;
+        gunaRM += kadarBln;
+      }
+      bilBulan++;
+      tarikhAkhir = new Date(cur.getFullYear(), cur.getMonth(), 1);
+      cur.setMonth(cur.getMonth() + 1);
+      if (gunaRM >= amaun - 0.001 && kadarBln > 0) break;
+    }
+
+    kotak.classList.remove('d-none');
+
+    if (!tarikhAkhir || bilBulan === 0) {
+      kotak.innerHTML = '<div class="p-2 small" style="background:rgba(255,0,60,0.12); border-left:3px solid var(--neon-red); color:#fff;">' +
+        '⚠ Amaun <b>RM ' + amaun.toFixed(2) + '</b> tidak mencukupi untuk 1 bulan caruman bagi bulan mula dipilih. Sila semak semula amaun.' +
+        '</div>';
+      return;
+    }
+
+    // Auto-isi End Month & End Year (staf masih boleh ubah secara manual)
+    form.bulanTamat.value = SENARAI_BULAN_MS[tarikhAkhir.getMonth()];
+    form.tahunTamat.value = tarikhAkhir.getFullYear();
+
+    var baki = Number((amaun - gunaRM).toFixed(2));
+    var tempohTxt = form.bulanMula.value + ' ' + thnMula + ' – ' + form.bulanTamat.value + ' ' + form.tahunTamat.value;
+
+    if (baki > 0) {
+      kotak.innerHTML = '<div class="p-2 small" style="background:rgba(250,204,21,0.12); border-left:3px solid var(--neon-yellow); color:#fff;">' +
+        'ℹ <b>Cadangan Auto:</b> ' + tempohTxt + ' (' + bilBulan + ' bln = <b>RM ' + gunaRM.toFixed(2) + '</b>) + <b style="color:var(--neon-yellow);">Lebihan RM ' + baki.toFixed(2) + '</b>.<br>' +
+        '<span style="color:var(--text-muted); font-size:0.75rem;">Tempoh tamat telah diisi automatik mengikut bulan penuh terakhir. Sila ubah bulan di atas jika perlu.</span>' +
+        '</div>';
+    } else {
+      kotak.innerHTML = '<div class="p-2 small" style="background:rgba(16,185,129,0.12); border-left:3px solid var(--neon-green); color:#fff;">' +
+        '✓ <b>Cadangan Auto:</b> ' + tempohTxt + ' (' + bilBulan + ' bln = <b>RM ' + gunaRM.toFixed(2) + '</b> — Tepat).<br>' +
+        '<span style="color:var(--text-muted); font-size:0.75rem;">Anda masih boleh mengubah bulan mula/tamat di atas jika perlu.</span>' +
+        '</div>';
+    }
   }
 
   function logKeluarAdmin() {
