@@ -423,9 +423,23 @@
                 <div class="row g-2 text-center" id="dashGradeGrid"></div>
               </div>
 
+              <div class="p-3 mb-3" style="background:rgba(0,0,0,0.45); border:1px solid var(--neon-green-dim);">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div class="orbitron fw-bold" style="color:var(--neon-green); font-size:0.8rem;">RINGKASAN KUTIPAN MENGIKUT TAHUN (APPROVED)</div>
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <select id="pilihTahunLaporan" class="form-select cyber-input py-1 px-2" style="width:auto; font-size:0.75rem;">
+                      <option value="ALL">SEMUA TAHUN</option>
+                    </select>
+                    <button class="btn-cyber-success btn-sm" style="font-size:0.68rem;" onclick="exportLaporanKutipanPDF('ringkas')">🖨️ PDF RINGKAS</button>
+                    <button class="btn-cyber-warning btn-sm" style="font-size:0.68rem;" onclick="exportLaporanKutipanPDF('terperinci')">🖨️ PDF TERPERINCI</button>
+                  </div>
+                </div>
+                <div class="row g-2 text-center" id="dashYearlyGrid"></div>
+              </div>
+
               <div class="d-flex flex-wrap gap-2 justify-content-end">
                 <button class="btn-cyber btn-sm" style="font-size:0.75rem;" onclick="muatArrearsSummary()">[ REFRESH DASHBOARD ]</button>
-                <button class="btn-cyber-warning" onclick="exportLaporanPDF()">🖨️ EXPORT PDF LAPORAN</button>
+                <button class="btn-cyber-warning" onclick="exportLaporanPDF()">🖨️ EXPORT PDF TUNGGAKAN</button>
               </div>
             </div>
           </div>
@@ -496,7 +510,7 @@
   </div>
 </div>
 
-<!-- MODAL: SETTLEMENT_CONFIRMATION_NODE -->
+<!-- MODAL: SETTLEMENT_CONFIRMATION_NODE (STAF BAYAR) -->
 <div class="modal fade" id="modalBayaran" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
@@ -563,6 +577,65 @@
   </div>
 </div>
 
+<!-- MODAL: EDIT & APPROVE (ADMIN) -->
+<div class="modal fade" id="modalEditApprove" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 px-4 pt-4">
+        <h5 class="modal-title orbitron fw-bold" style="color: var(--neon-yellow);">EDIT & APPROVE (MODIFICATION)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <input type="hidden" id="editRowNum">
+        <div class="small mb-3 p-2" style="background:rgba(250,204,21,0.1); border-left:3px solid var(--neon-yellow);">
+          <div class="fw-bold text-white" id="editNamaStaf">-</div>
+          <div class="text-muted" id="editKetAsal">-</div>
+        </div>
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="orbitron fw-bold mb-1">START (MONTH)</label>
+            <select id="editBulanMula" class="form-select cyber-input py-2">
+              <option value="Januari">JANUARI</option><option value="Februari">FEBRUARI</option><option value="Mac">MAC</option>
+              <option value="April">APRIL</option><option value="Mei">MEI</option><option value="Jun">JUN</option>
+              <option value="Julai">JULAI</option><option value="Ogos">OGOS</option><option value="September">SEPTEMBER</option>
+              <option value="Oktober">OKTOBER</option><option value="November">NOVEMBER</option><option value="Disember">DISEMBER</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="orbitron fw-bold mb-1">START (YEAR)</label>
+            <input type="number" id="editTahunMula" class="form-control cyber-input py-2" min="2020" max="2080">
+          </div>
+          <div class="col-6">
+            <label class="orbitron fw-bold mb-1">END (MONTH)</label>
+            <select id="editBulanTamat" class="form-select cyber-input py-2">
+              <option value="Januari">JANUARI</option><option value="Februari">FEBRUARI</option><option value="Mac">MAC</option>
+              <option value="April">APRIL</option><option value="Mei">MEI</option><option value="Jun">JUN</option>
+              <option value="Julai">JULAI</option><option value="Ogos">OGOS</option><option value="September">SEPTEMBER</option>
+              <option value="Oktober">OKTOBER</option><option value="November">NOVEMBER</option><option value="Disember">DISEMBER</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="orbitron fw-bold mb-1">END (YEAR)</label>
+            <input type="number" id="editTahunTamat" class="form-control cyber-input py-2" min="2020" max="2080">
+          </div>
+          <div class="col-12">
+            <label class="orbitron fw-bold mb-1">AMOUNT (RM)</label>
+            <input type="number" id="editJumlah" step="0.01" class="form-control cyber-input py-2">
+          </div>
+          <div class="col-12">
+            <label class="orbitron fw-bold mb-1">CATATAN PEMBETULAN (PILIHAN)</label>
+            <input type="text" id="editCatatan" class="form-control cyber-input py-2" placeholder="Cth: Tahun dibetulkan dari 2025 kepada 2026">
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+          <button type="button" class="btn-cyber-danger flex-grow-1" data-bs-dismiss="modal">BATAL</button>
+          <button type="button" id="btnConfirmMod" class="btn-cyber-success flex-grow-1" onclick="hantarEditApprove()">✓ APPROVE WITH MODIFICATION</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
   // =====================================
   // JAMBATAN API GITHUB -> GOOGLE APPS SCRIPT
@@ -620,13 +693,16 @@
   var userGambarSemasa = "";
   var currentPin = "";
   var dataRingkasanAdmin = null;
+  var senaraiPendingGlobal = [];
 
   window.addEventListener('load', function() {
     var tm = document.getElementById('tahunMulaSelect');
     var tt = document.getElementById('tahunTamatSelect');
-    for (var y = 2023; y <= 2080; y++) {
-      var o1 = document.createElement('option'); o1.value = y; o1.text = y; tm.add(o1);
-      var o2 = document.createElement('option'); o2.value = y; o2.text = y; tt.add(o2);
+    if (tm && tt) {
+      for (var y = 2023; y <= 2080; y++) {
+        var o1 = document.createElement('option'); o1.value = y; o1.text = y; tm.add(o1);
+        var o2 = document.createElement('option'); o2.value = y; o2.text = y; tt.add(o2);
+      }
     }
 
     var now = new Date();
@@ -1060,6 +1136,7 @@
   }
 
   function paparAdminTable(senarai) {
+    senaraiPendingGlobal = senarai || [];
     var area = document.getElementById('adminTableArea');
     if(!senarai || senarai.length === 0) {
       area.innerHTML = "<div class='text-center p-5 orbitron fw-bold fs-5' style='border:2px dashed var(--neon-yellow); color:var(--neon-yellow);'>ALL LOGS VERIFIED. NO PENDING FILES.</div>"; return;
@@ -1068,7 +1145,7 @@
     var h = '<div class="table-container"><table class="table-cyber align-middle">';
     h += '<thead><tr><th>TGL / RM</th><th>USER INFO & DETAIL</th><th class="text-center">ACTION</th></tr></thead><tbody>';
     
-    senarai.forEach(function(r) {
+    senarai.forEach(function(r, idx) {
       var teksKeterangan = r.keterangan;
       var urlResit = "";
       var matchResit = teksKeterangan.match(/(Fail Resit:\s*|Resit:\s*)(https?:\/\/[^\s]+)/i);
@@ -1113,6 +1190,7 @@
            '<td>' + htmlDetail + '</td>' +
            '<td class="text-center">' +
               '<button class="btn btn-sm btn-outline-success orbitron fw-bold mb-2 d-block w-100" onclick="updateAdminStatus('+r.row+',\'approve\')">APPROVE</button>' +
+              '<button class="btn btn-sm btn-outline-warning orbitron fw-bold mb-2 d-block w-100" onclick="bukaModalEditApprove('+idx+')">EDIT & APPROVE</button>' +
               '<button class="btn btn-sm btn-outline-danger orbitron fw-bold d-block w-100" onclick="updateAdminStatus('+r.row+',\'reject\')">REJECT</button>' +
            '</td>' +
            '</tr>';
@@ -1166,6 +1244,25 @@
                '<div class="orbitron fs-5 fw-bold text-white">' + (gObj[g] || 0) + '</div>' +
                '</div></div>';
       }).join('');
+
+      var yGrid = document.getElementById('dashYearlyGrid');
+      var selTahun = document.getElementById('pilihTahunLaporan');
+      var yList = res.kutipanTahunan || [];
+      if (yGrid) {
+        yGrid.innerHTML = yList.length === 0
+          ? '<div class="col-12 small text-muted">Tiada rekod kutipan disahkan.</div>'
+          : yList.map(function(y) {
+              return '<div class="col-6 col-md-3"><div class="p-2" style="background:rgba(16,185,129,0.08); border:1px solid var(--neon-green-dim);">' +
+                     '<div class="orbitron small" style="color:var(--neon-green); font-size:0.75rem;">TAHUN ' + y.tahun + '</div>' +
+                     '<div class="orbitron fs-6 fw-bold text-white mt-1">RM ' + y.jumlahRM + '</div>' +
+                     '<div class="small" style="color:var(--text-muted); font-size:0.7rem;">' + y.bilTransaksi + ' transaksi</div>' +
+                     '</div></div>';
+            }).join('');
+      }
+      if (selTahun) {
+        selTahun.innerHTML = '<option value="ALL">SEMUA TAHUN</option>' +
+          yList.map(function(y) { return '<option value="' + y.tahun + '">TAHUN ' + y.tahun + '</option>'; }).join('');
+      }
 
       document.getElementById('lblCutoffBadge').innerText = res.cutoffLabel || "SEMASA";
       document.getElementById('statJumlahStaf').innerText = res.jumlahStafTunggak + " ORANG";
@@ -1260,7 +1357,7 @@
   }
 
   // ======================================
-  // EKSPORT LAPORAN PDF PROFESIONAL (BKS+ PAY)
+  // EKSPORT LAPORAN PDF PROFESIONAL (TUNGGAKAN)
   // ======================================
   function exportLaporanPDF() {
     if (!dataRingkasanAdmin) {
@@ -1353,6 +1450,108 @@
     win.document.open();
     win.document.write(htmlPDF);
     win.document.close();
+  }
+
+  function bukaModalEditApprove(idx) {
+    var r = senaraiPendingGlobal[idx];
+    if (!r) return;
+    document.getElementById('editRowNum').value = r.row;
+    document.getElementById('editNamaStaf').innerText = r.nama + " [" + r.noStaf + "]";
+    var ketRingkas = r.keterangan.replace(/(Fail Resit:\s*|Resit:\s*)https?:\/\/[^\s]+/i, "").replace(/\.\s*$/, "").trim();
+    document.getElementById('editKetAsal').innerText = "Asal: " + ketRingkas;
+    document.getElementById('editJumlah').value = r.jumlah;
+    document.getElementById('editCatatan').value = "";
+
+    var m = ketRingkas.match(/Caruman:\s*([A-Za-z]+)\s+(\d{4})\s*-\s*([A-Za-z]+)\s+(\d{4})/i);
+    if (m) {
+      document.getElementById('editBulanMula').value = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+      document.getElementById('editTahunMula').value = m[2];
+      document.getElementById('editBulanTamat').value = m[3].charAt(0).toUpperCase() + m[3].slice(1).toLowerCase();
+      document.getElementById('editTahunTamat').value = m[4];
+    }
+
+    var modal = new bootstrap.Modal(document.getElementById('modalEditApprove'));
+    modal.show();
+  }
+
+  function hantarEditApprove() {
+    var baris = document.getElementById('editRowNum').value;
+    var modData = {
+      bulanMula: document.getElementById('editBulanMula').value,
+      tahunMula: document.getElementById('editTahunMula').value,
+      bulanTamat: document.getElementById('editBulanTamat').value,
+      tahunTamat: document.getElementById('editTahunTamat').value,
+      jumlahBayan: document.getElementById('editJumlah').value
+    };
+    var catatan = document.getElementById('editCatatan').value.trim();
+
+    if (!modData.tahunMula || !modData.tahunTamat) {
+      alert("Sila lengkapkan tahun mula dan tahun tamat."); return;
+    }
+
+    var btn = document.getElementById('btnConfirmMod');
+    btn.disabled = true; btn.innerText = "SAVING...";
+
+    google.script.run.withSuccessHandler(function(res) {
+      btn.disabled = false; btn.innerText = "✓ APPROVE WITH MODIFICATION";
+      alert("[ SYS_MSG ] " + res.mesej);
+      var modalEl = document.getElementById('modalEditApprove');
+      var modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+      verifyAdmin();
+    }).adminUpdateAction(baris, 'approve_modified', currentPin, catatan, modData);
+  }
+
+  function exportLaporanKutipanPDF(mod) {
+    if (!dataRingkasanAdmin) { alert("Data belum dimuatkan."); return; }
+    var d = dataRingkasanAdmin;
+    var tahunDipilih = document.getElementById('pilihTahunLaporan').value;
+    var tarikhJana = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: 'long', year: 'numeric' });
+    var tajukLaporan = (mod === 'ringkas')
+      ? "LAPORAN RINGKAS KUTIPAN CARUMAN MENGIKUT TAHUN"
+      : ("LAPORAN TERPERINCI KUTIPAN CARUMAN (" + (tahunDipilih === 'ALL' ? "SEMUA TAHUN" : ("TAHUN " + tahunDipilih)) + ")");
+
+    var jadualHtml = "";
+    if (mod === 'ringkas') {
+      var rows = (d.kutipanTahunan || []).map(function(y, idx) {
+        return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td style="text-align:center;font-weight:bold;">' + y.tahun + '</td><td style="text-align:center;">' + y.bilTransaksi + '</td><td style="text-align:right;font-weight:bold;color:#15803d;">RM ' + y.jumlahRM + '</td></tr>';
+      }).join('');
+      jadualHtml = '<table><thead><tr><th style="width:45px;">Bil</th><th>Tahun</th><th>Bil. Transaksi Disahkan</th><th style="text-align:right;">Jumlah Kutipan (RM)</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="4" style="text-align:center;padding:16px;">Tiada rekod kutipan.</td></tr>') +
+        '<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="2" style="text-align:right;">JUMLAH KESELURUHAN</td><td style="text-align:center;">' + d.bilTransaksiApproved + '</td><td style="text-align:right;color:#1e3a8a;">RM ' + d.jumlahKutipanApproved + '</td></tr>' +
+        '</tbody></table>';
+    } else {
+      var list = (d.senaraiKutipan || []).filter(function(x) { return tahunDipilih === 'ALL' || x.tahun === tahunDipilih; });
+      var totalSub = 0;
+      var rowsDet = list.map(function(x, idx) {
+        totalSub += parseFloat(x.jumlah) || 0;
+        return '<tr><td style="text-align:center;">' + (idx + 1) + '</td><td style="text-align:center;">' + x.tarikh + '</td><td><b>' + x.nama + '</b><br><span style="font-size:10px;color:#475569;">' + x.noStaf + '</span></td><td>' + x.keterangan + '</td><td style="text-align:right;font-weight:bold;color:#15803d;">RM ' + x.jumlah + '</td></tr>';
+      }).join('');
+      jadualHtml = '<table><thead><tr><th style="width:35px;">Bil</th><th style="width:85px;">Tarikh</th><th>Nama Pegawai / ID</th><th>Keterangan Caruman</th><th style="width:95px;text-align:right;">Jumlah (RM)</th></tr></thead><tbody>' +
+        (rowsDet || '<tr><td colspan="5" style="text-align:center;padding:16px;">Tiada transaksi bagi tahun dipilih.</td></tr>') +
+        '<tr style="background:#e2e8f0;font-weight:bold;"><td colspan="4" style="text-align:right;">JUMLAH KUTIPAN (' + list.length + ' TRANSAKSI)</td><td style="text-align:right;color:#1e3a8a;">RM ' + totalSub.toFixed(2) + '</td></tr>' +
+        '</tbody></table>';
+    }
+
+    var htmlPDF = '<!DOCTYPE html><html lang="ms"><head><title>' + tajukLaporan + '</title><style>' +
+      '@page{size:A4 portrait;margin:14mm;}body{font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;margin:0;padding:0;background:#fff;font-size:12px;}' +
+      '.no-print{background:#1e293b;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}' +
+      '.btn-cetak{background:#10b981;color:#fff;border:none;padding:9px 18px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px;}' +
+      '@media print{.no-print{display:none !important;}}' +
+      '.report-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #1e3a8a;padding-bottom:12px;margin-bottom:16px;}' +
+      '.report-header img.l1{height:52px;}.report-header img.l2{height:64px;}' +
+      '.header-center{text-align:center;flex:1;padding:0 12px;}.header-center h1{font-size:14.5px;margin:0;color:#1e3a8a;}.header-center h2{font-size:12px;margin:3px 0 0;color:#0f172a;}.header-center p{font-size:11px;margin:4px 0 0;color:#475569;}' +
+      'table{width:100%;border-collapse:collapse;margin-top:10px;}th{background:#1e3a8a;color:#fff;padding:8px 7px;font-size:10.5px;text-transform:uppercase;border:1px solid #1e3a8a;}td{padding:7px;border:1px solid #cbd5e1;vertical-align:top;font-size:11px;}tr:nth-child(even) td{background:#f8fafc;}' +
+      '.sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;page-break-inside:avoid;}.sign-box{border-top:1px solid #334155;padding-top:8px;font-size:11px;}' +
+      '</style></head><body>' +
+      '<div class="no-print"><span><b>Pratonton Laporan Kutipan PDF (BKS+ Pay)</b></span><button class="btn-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>' +
+      '<div class="report-header"><img class="l1" src="https://i.postimg.cc/NMvL3fYM/USM-APEX-Ver-R-a60e5bef.webp"><div class="header-center"><h1>BKS+ PAY — ' + tajukLaporan + '</h1><h2>JABATAN FARMASI, HOSPITAL PAKAR UNIVERSITI SAINS MALAYSIA</h2><p>Tarikh Dijana: <b>' + tarikhJana + '</b></p></div><img class="l2" src="https://i.postimg.cc/sDpybydB/1111.png"></div>' +
+      jadualHtml +
+      '<div class="sign-grid"><div class="sign-box"><b>Disediakan Oleh:</b><br><br><br>Bendahari BKS<br>Jabatan Farmasi, Hospital Pakar USM</div><div class="sign-box"><b>Disemak / Disahkan Oleh:</b><br><br><br>Pengerusi BKS / Ketua Jabatan<br>Jabatan Farmasi, Hospital Pakar USM</div></div>' +
+      '</body></html>';
+
+    var win = window.open('', '_blank', 'width=950,height=720');
+    win.document.open(); win.document.write(htmlPDF); win.document.close();
   }
 
   function logKeluarAdmin() {
